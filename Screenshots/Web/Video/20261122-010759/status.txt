@@ -1,0 +1,4 @@
+COMPLETE
+1280x720, 30fps, 10 seconds, silent
+300 frames
+Capture time: 12,3s

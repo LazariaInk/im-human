@@ -1,0 +1,2060 @@
+{
+  "entries": [
+    {
+      "en": "PLAY",
+      "ro": "JOACĂ",
+      "ru": "ИГРАТЬ"
+    },
+    {
+      "en": "SETTINGS",
+      "ro": "SETĂRI",
+      "ru": "НАСТРОЙКИ"
+    },
+    {
+      "en": "EXIT",
+      "ro": "IEȘIRE",
+      "ru": "ВЫХОД"
+    },
+    {
+      "en": "CHARACTER",
+      "ro": "PERSONAJ",
+      "ru": "ПЕРСОНАЖ"
+    },
+    {
+      "en": "Character",
+      "ro": "Personaj",
+      "ru": "Персонаж"
+    },
+    {
+      "en": "Friends",
+      "ro": "Prieteni",
+      "ru": "Друзья"
+    },
+    {
+      "en": "FRIENDS",
+      "ro": "PRIETENI",
+      "ru": "ДРУЗЬЯ"
+    },
+    {
+      "en": "Settings",
+      "ro": "Setări",
+      "ru": "Настройки"
+    },
+    {
+      "en": "Audio",
+      "ro": "Audio",
+      "ru": "Звук"
+    },
+    {
+      "en": "Game",
+      "ro": "Joc",
+      "ru": "Игра"
+    },
+    {
+      "en": "Connection",
+      "ro": "Conexiune",
+      "ru": "Подключение"
+    },
+    {
+      "en": "Music",
+      "ro": "Muzică",
+      "ru": "Музыка"
+    },
+    {
+      "en": "Music",
+      "ro": "Muzica",
+      "ru": "Музыка"
+    },
+    {
+      "en": "Ambience",
+      "ro": "Ambient",
+      "ru": "Окружение"
+    },
+    {
+      "en": "Effects",
+      "ro": "Efecte",
+      "ru": "Эффекты"
+    },
+    {
+      "en": "MIXER",
+      "ro": "MIXAJ",
+      "ru": "МИКШЕР"
+    },
+    {
+      "en": "MIXER · changes are heard immediately",
+      "ro": "MIXAJ · modificările se aud imediat",
+      "ru": "МИКШЕР · изменения слышны сразу"
+    },
+    {
+      "en": "Volume changes are heard immediately.",
+      "ro": "Modificările de volum se aud imediat.",
+      "ru": "Изменения громкости слышны сразу."
+    },
+    {
+      "en": "YOUR PREFERENCES",
+      "ro": "PREFERINȚELE TALE",
+      "ru": "ВАШИ НАСТРОЙКИ"
+    },
+    {
+      "en": "PROFILE",
+      "ro": "PROFIL",
+      "ru": "ПРОФИЛЬ"
+    },
+    {
+      "en": "Player name",
+      "ro": "Numele jucătorului",
+      "ru": "Имя игрока"
+    },
+    {
+      "en": "Your name appears in the lobby and at reveal.",
+      "ro": "Numele apare în lobby și la reveal.",
+      "ru": "Имя видно в лобби и при раскрытии."
+    },
+    {
+      "en": "Name in lobby and at reveal",
+      "ro": "Nume în lobby și la reveal",
+      "ru": "Имя в лобби и при раскрытии"
+    },
+    {
+      "en": "Question and answer language",
+      "ro": "Limba întrebărilor și răspunsurilor",
+      "ru": "Язык вопросов и ответов"
+    },
+    {
+      "en": "Interface language",
+      "ro": "Limba interfeței",
+      "ru": "Язык интерфейса"
+    },
+    {
+      "en": "Original text",
+      "ro": "Text original",
+      "ru": "Оригинальный текст"
+    },
+    {
+      "en": "SERVER",
+      "ro": "SERVER",
+      "ru": "СЕРВЕР"
+    },
+    {
+      "en": "Region · Auto",
+      "ro": "Regiune · Auto",
+      "ru": "Регион · Авто"
+    },
+    {
+      "en": "Region   ·   Auto",
+      "ro": "Regiune   ·   Auto",
+      "ru": "Регион   ·   Авто"
+    },
+    {
+      "en": "Address for connection testing.",
+      "ro": "Adresă pentru testarea conexiunii.",
+      "ru": "Адрес для проверки подключения."
+    },
+    {
+      "en": "WebSocket address",
+      "ro": "Adresă WebSocket",
+      "ru": "Адрес WebSocket"
+    },
+    {
+      "en": "Playtest access (Nickname:code)",
+      "ro": "Acces playtest (Nickname:cod)",
+      "ru": "Доступ к тесту (Ник:код)"
+    },
+    {
+      "en": "For playtesting only",
+      "ro": "Doar pentru playtest",
+      "ru": "Только для тестирования"
+    },
+    {
+      "en": "The code stays in memory until you close the game.",
+      "ro": "Codul rămâne în memorie până închizi jocul.",
+      "ru": "Код хранится в памяти до закрытия игры."
+    },
+    {
+      "en": "Save and return",
+      "ro": "Salvează și revino",
+      "ru": "Сохранить и вернуться"
+    },
+    {
+      "en": "Save",
+      "ro": "Salvează",
+      "ru": "Сохранить"
+    },
+    {
+      "en": "Back",
+      "ro": "Înapoi",
+      "ru": "Назад"
+    },
+    {
+      "en": "BACK",
+      "ro": "INAPOI",
+      "ru": "НАЗАД"
+    },
+    {
+      "en": "Accept",
+      "ro": "Acceptă",
+      "ru": "Принять"
+    },
+    {
+      "en": "Decline",
+      "ro": "Refuză",
+      "ru": "Отклонить"
+    },
+    {
+      "en": "Cancel",
+      "ro": "Anulează",
+      "ru": "Отмена"
+    },
+    {
+      "en": "CANCEL",
+      "ro": "ANULEAZĂ",
+      "ru": "ОТМЕНА"
+    },
+    {
+      "en": "CANCEL SEARCH",
+      "ro": "ANULEAZĂ CĂUTAREA",
+      "ru": "ОТМЕНИТЬ ПОИСК"
+    },
+    {
+      "en": "FINDING A CREW…",
+      "ro": "CĂUTĂM ECHIPAJ…",
+      "ru": "ИЩЕМ ЭКИПАЖ…"
+    },
+    {
+      "en": "FINDING CREW · {0:00}:{1:00}",
+      "ro": "CĂUTĂM ECHIPAJ · {0:00}:{1:00}",
+      "ru": "ИЩЕМ ЭКИПАЖ · {0:00}:{1:00}"
+    },
+    {
+      "en": "Crew found",
+      "ro": "Echipaj găsit",
+      "ru": "Экипаж найден"
+    },
+    {
+      "en": "READY TO BOARD?",
+      "ro": "PREGĂTIT DE ÎMBARCARE?",
+      "ru": "ГОТОВЫ К ПОСАДКЕ?"
+    },
+    {
+      "en": "Joining lobby…",
+      "ro": "Se intră în lobby…",
+      "ru": "Входим в лобби…"
+    },
+    {
+      "en": "Searching for an available room.",
+      "ro": "Se caută o cameră disponibilă.",
+      "ru": "Ищем доступную комнату."
+    },
+    {
+      "en": "Room available.",
+      "ro": "Cameră disponibilă.",
+      "ru": "Комната доступна."
+    },
+    {
+      "en": "Choose a room.",
+      "ro": "Alege o cameră.",
+      "ru": "Выберите комнату."
+    },
+    {
+      "en": "Waiting for the crew.",
+      "ro": "Așteptăm echipajul.",
+      "ru": "Ждём экипаж."
+    },
+    {
+      "en": "Waiting for a second player.",
+      "ro": "Așteptăm al doilea jucător.",
+      "ru": "Ждём второго игрока."
+    },
+    {
+      "en": "Leave lobby",
+      "ro": "Părăsește lobby-ul",
+      "ru": "Покинуть лобби"
+    },
+    {
+      "en": "BOARDING IN",
+      "ro": "ÎMBARCARE ÎN",
+      "ru": "ПОСАДКА ЧЕРЕЗ"
+    },
+    {
+      "en": "PREPARING THE SHIP",
+      "ro": "PREGĂTIM NAVA",
+      "ru": "ГОТОВИМ КОРАБЛЬ"
+    },
+    {
+      "en": "3 rounds · 3 opponents · one ballot for eligible respondents.",
+      "ro": "3 runde · 3 adversari · un buletin pentru respondenții eligibili.",
+      "ru": "3 раунда · 3 соперника · один бюллетень для доступных целей."
+    },
+    {
+      "en": "● Connected",
+      "ro": "● Conectat",
+      "ru": "● Подключён"
+    },
+    {
+      "en": "○ Reconnecting…",
+      "ro": "○ Reconectare…",
+      "ru": "○ Переподключение…"
+    },
+    {
+      "en": "●  CONNECTING TO CREW",
+      "ro": "●  CONECTARE LA ECHIPAJ",
+      "ru": "●  ПОДКЛЮЧЕНИЕ К ЭКИПАЖУ"
+    },
+    {
+      "en": "●  CLIENT READY",
+      "ro": "●  CLIENT PREGĂTIT",
+      "ru": "●  КЛИЕНТ ГОТОВ"
+    },
+    {
+      "en": "Connecting…",
+      "ro": "Conectare...",
+      "ru": "Подключение…"
+    },
+    {
+      "en": "Connecting to server…",
+      "ro": "Conectare la server...",
+      "ru": "Подключение к серверу…"
+    },
+    {
+      "en": "Connected",
+      "ro": "Conectat",
+      "ru": "Подключено"
+    },
+    {
+      "en": "Connection lost. Reconnecting…",
+      "ro": "Conexiune intrerupta. Reconectare...",
+      "ru": "Связь потеряна. Переподключение…"
+    },
+    {
+      "en": "Server did not confirm the command. Resyncing…",
+      "ro": "Serverul nu a confirmat comanda. Resincronizare...",
+      "ru": "Сервер не подтвердил команду. Синхронизация…"
+    },
+    {
+      "en": "Closing the previous session. Reconnecting…",
+      "ro": "Sesiunea veche se inchide. Reconectare...",
+      "ru": "Закрываем предыдущую сессию. Переподключение…"
+    },
+    {
+      "en": "Session expired. Signing in again…",
+      "ro": "Sesiune expirata. Reautentificare...",
+      "ru": "Сессия истекла. Повторный вход…"
+    },
+    {
+      "en": "This phase has ended. Syncing…",
+      "ro": "Timpul fazei s-a încheiat. Sincronizăm…",
+      "ru": "Время этапа истекло. Синхронизация…"
+    },
+    {
+      "en": "Enter a valid WebSocket address (ws:// or wss://).",
+      "ro": "Introdu o adresă WebSocket validă (ws:// sau wss://).",
+      "ru": "Введите верный адрес WebSocket (ws:// или wss://)."
+    },
+    {
+      "en": "Choose a name for this session.",
+      "ro": "Alege un nume pentru sesiune.",
+      "ru": "Выберите имя для сессии."
+    },
+    {
+      "en": "Access denied. Cancel and check Nickname:code in Settings → Connection.",
+      "ro": "Acces refuzat. Anulează și verifică Nickname:cod în Setări → Conexiune.",
+      "ru": "Доступ запрещён. Отмените и проверьте Ник:код в Настройки → Подключение."
+    },
+    {
+      "en": "This server does not support profiles. Start the updated backend.",
+      "ro": "Serverul nu acceptă profiluri. Pornește backendul actualizat.",
+      "ru": "Сервер не поддерживает профили. Запустите обновлённый сервер."
+    },
+    {
+      "en": "Update the backend for THREE_RESPONDENTS mode.",
+      "ro": "Actualizează backendul pentru mecanica THREE_RESPONDENTS.",
+      "ru": "Обновите сервер для режима THREE_RESPONDENTS."
+    },
+    {
+      "en": "Room ",
+      "ro": "Camera ",
+      "ru": "Комната "
+    },
+    {
+      "en": " connected",
+      "ro": " conectați",
+      "ru": " подключено"
+    },
+    {
+      "en": " connected\n",
+      "ro": " conectați\n",
+      "ru": " подключено\n"
+    },
+    {
+      "en": " is in a match. Waiting for the lobby.",
+      "ro": " este în meci. Așteptăm lobby-ul.",
+      "ru": " сейчас в матче. Ждём лобби."
+    },
+    {
+      "en": " is full.",
+      "ro": " este plină.",
+      "ru": " заполнена."
+    },
+    {
+      "en": " has an old match with no players. Reset it from the browser or restart the test server.",
+      "ro": " are un meci vechi fără jucători. Reia meciul din sesiunea browser sau repornește backendul de test.",
+      "ru": " содержит старый матч без игроков. Сбросьте его в браузере или перезапустите тестовый сервер."
+    },
+    {
+      "en": "YOUR CREW",
+      "ro": "ECHIPAJUL TĂU",
+      "ru": "ВАШ ЭКИПАЖ"
+    },
+    {
+      "en": "LEADER · YOU",
+      "ro": "LIDER · TU",
+      "ru": "ЛИДЕР · ВЫ"
+    },
+    {
+      "en": "Empty slot",
+      "ro": "Loc liber",
+      "ru": "Свободное место"
+    },
+    {
+      "en": "Invite",
+      "ro": "Invită",
+      "ru": "Пригласить"
+    },
+    {
+      "en": "Invited",
+      "ro": "Invitat",
+      "ru": "Приглашён"
+    },
+    {
+      "en": "In crew",
+      "ro": "În echipaj",
+      "ru": "В экипаже"
+    },
+    {
+      "en": "Remove",
+      "ro": "Scoate",
+      "ru": "Убрать"
+    },
+    {
+      "en": "Accept demo",
+      "ro": "Acceptă demo",
+      "ru": "Принять (демо)"
+    },
+    {
+      "en": "Accept demo",
+      "ro": "Acceptă de probă",
+      "ru": "Принять (демо)"
+    },
+    {
+      "en": "Send demo invite",
+      "ro": "Invită de probă",
+      "ru": "Пригласить (демо)"
+    },
+    {
+      "en": "INVITATION PENDING",
+      "ro": "INVITAȚIE ÎN AȘTEPTARE",
+      "ru": "ПРИГЛАШЕНИЕ ОЖИДАЕТ"
+    },
+    {
+      "en": "DEMO INVITATIONS · SIMULATED",
+      "ro": "INVITAȚII DE PROBĂ · SIMULATE",
+      "ru": "ТЕСТОВЫЕ ПРИГЛАШЕНИЯ · СИМУЛЯЦИЯ"
+    },
+    {
+      "en": "IN TEAM (SIMULATED)",
+      "ro": "ÎN ECHIPĂ (SIMULAT)",
+      "ru": "В КОМАНДЕ (СИМУЛЯЦИЯ)"
+    },
+    {
+      "en": "CONNECTED · SIMULATED",
+      "ro": "CONECTAT · SIMULAT",
+      "ru": "ПОДКЛЮЧЁН · СИМУЛЯЦИЯ"
+    },
+    {
+      "en": "Demo invitation sent.",
+      "ro": "Invitație de probă trimisă.",
+      "ru": "Тестовое приглашение отправлено."
+    },
+    {
+      "en": "Choose a different nickname.",
+      "ro": "Alege un nickname diferit.",
+      "ru": "Выберите другой ник."
+    },
+    {
+      "en": "This name is already in your team or invitation list.",
+      "ro": "Numele este deja în echipă sau în lista de invitații.",
+      "ru": "Этот игрок уже в команде или в списке приглашений."
+    },
+    {
+      "en": "Invite a friend below",
+      "ro": "Invită un prieten mai jos",
+      "ru": "Пригласите друга ниже"
+    },
+    {
+      "en": "+  Invite a friend",
+      "ro": "+  Invită un prieten",
+      "ru": "+  Пригласить друга"
+    },
+    {
+      "en": "Friend's nickname",
+      "ro": "Nickname prieten",
+      "ru": "Ник друга"
+    },
+    {
+      "en": "Find a friend…",
+      "ro": "Caută un prieten…",
+      "ru": "Найти друга…"
+    },
+    {
+      "en": "DEMO LIST · STEAM NOT CONNECTED",
+      "ro": "LISTĂ DE PROBĂ · STEAM NECONECTAT",
+      "ru": "ТЕСТОВЫЙ СПИСОК · STEAM НЕ ПОДКЛЮЧЁН"
+    },
+    {
+      "en": "Demo avatars. Steam pictures will be used after integration.",
+      "ro": "Avatare de probă. La integrare folosim imaginile Steam.",
+      "ru": "Тестовые аватары. После интеграции будут изображения Steam."
+    },
+    {
+      "en": "Crew full · maximum 3 players.",
+      "ro": "Echipaj plin · maximum 3 jucători.",
+      "ru": "Экипаж заполнен · максимум 3 игрока."
+    },
+    {
+      "en": "Simulated invitation. Press Accept demo to test.",
+      "ro": "Invitație simulată. Apasă Acceptă demo pentru a testa.",
+      "ru": "Тестовое приглашение. Нажмите «Принять (демо)»."
+    },
+    {
+      "en": "In I'm Human · In menu",
+      "ro": "În I'm Human · În meniu",
+      "ru": "В I'm Human · В меню"
+    },
+    {
+      "en": "In I'm Human · In match",
+      "ro": "În I'm Human · În meci",
+      "ru": "В I'm Human · В матче"
+    },
+    {
+      "en": "Online",
+      "ro": "Online",
+      "ru": "В сети"
+    },
+    {
+      "en": "Offline",
+      "ro": "Offline",
+      "ru": "Не в сети"
+    },
+    {
+      "en": " / 3 slots · demo party",
+      "ro": " / 3 locuri · party de probă",
+      "ru": " / 3 места · тестовая группа"
+    },
+    {
+      "en": " / 3 slots occupied · demo party",
+      "ro": " / 3 locuri ocupate · party de probă",
+      "ru": " / 3 места занято · тестовая группа"
+    },
+    {
+      "en": "TEAM CHAT",
+      "ro": "CHAT DE ECHIPĂ",
+      "ru": "ЧАТ КОМАНДЫ"
+    },
+    {
+      "en": "Write to your crew…",
+      "ro": "Scrie echipajului…",
+      "ru": "Напишите экипажу…"
+    },
+    {
+      "en": "Write a message…",
+      "ro": "Scrie un mesaj…",
+      "ru": "Напишите сообщение…"
+    },
+    {
+      "en": "Send",
+      "ro": "Trimite",
+      "ru": "Отправить"
+    },
+    {
+      "en": "System: ",
+      "ro": "Sistem: ",
+      "ru": "Система: "
+    },
+    {
+      "en": "System: welcome to the party.",
+      "ro": "Sistem: bine ai venit în Party.",
+      "ru": "Система: добро пожаловать в группу."
+    },
+    {
+      "en": " joined (simulated).",
+      "ro": " s-a alăturat (simulat).",
+      "ru": " присоединился (симуляция)."
+    },
+    {
+      "en": " joined the team (simulated).",
+      "ro": " a intrat în echipă (simulat).",
+      "ru": " вступил в команду (симуляция)."
+    },
+    {
+      "en": " left.",
+      "ro": " a ieșit.",
+      "ru": " вышел."
+    },
+    {
+      "en": " left the team.",
+      "ro": " a ieșit din echipă.",
+      "ru": " покинул команду."
+    },
+    {
+      "en": "Communication",
+      "ro": "Comunicare",
+      "ru": "Общение"
+    },
+    {
+      "en": "All",
+      "ro": "Toți",
+      "ru": "Все"
+    },
+    {
+      "en": "Team",
+      "ro": "Echipa",
+      "ru": "Команда"
+    },
+    {
+      "en": "[Team] ",
+      "ro": "[Echipă] ",
+      "ru": "[Команда] "
+    },
+    {
+      "en": " (you)",
+      "ro": " (tu)",
+      "ru": " (вы)"
+    },
+    {
+      "en": "  ·  you",
+      "ro": "  ·  tu",
+      "ru": "  ·  вы"
+    },
+    {
+      "en": "● Microphone active",
+      "ro": "● Microfon activ",
+      "ru": "● Микрофон включён"
+    },
+    {
+      "en": "Hold F to talk",
+      "ro": "Ține F ca să vorbești",
+      "ru": "Удерживайте F, чтобы говорить"
+    },
+    {
+      "en": "Voice unavailable",
+      "ro": "Voce indisponibilă",
+      "ru": "Голосовая связь недоступна"
+    },
+    {
+      "en": "Microphone unavailable.",
+      "ro": "Microfon indisponibil.",
+      "ru": "Микрофон недоступен."
+    },
+    {
+      "en": "Could not start the microphone.",
+      "ro": "Microfonul nu a putut porni.",
+      "ru": "Не удалось включить микрофон."
+    },
+    {
+      "en": "Mute",
+      "ro": "Mute",
+      "ru": "Заглушить"
+    },
+    {
+      "en": "Unmute",
+      "ro": "Unmute",
+      "ru": "Включить звук"
+    },
+    {
+      "en": "Channel changed. Send again.",
+      "ro": "Canal schimbat. Trimite din nou.",
+      "ru": "Канал изменён. Отправьте ещё раз."
+    },
+    {
+      "en": "Message rejected (",
+      "ro": "Mesajul a fost refuzat (",
+      "ru": "Сообщение отклонено ("
+    },
+    {
+      "en": "Audio / volume",
+      "ro": "Audio / volum",
+      "ru": "Звук / громкость"
+    },
+    {
+      "en": "Close audio",
+      "ro": "Închide audio",
+      "ru": "Закрыть звук"
+    },
+    {
+      "en": "Ship sounds",
+      "ro": "Sunetele navei",
+      "ru": "Звуки корабля"
+    },
+    {
+      "en": "CREW WARDROBE",
+      "ro": "VESTIARUL ECHIPAJULUI",
+      "ru": "ГАРДЕРОБ ЭКИПАЖА"
+    },
+    {
+      "en": "In-game name",
+      "ro": "Nume în meci",
+      "ru": "Имя в игре"
+    },
+    {
+      "en": "FACE",
+      "ro": "FAȚĂ",
+      "ru": "ЛИЦО"
+    },
+    {
+      "en": "Face",
+      "ro": "Față",
+      "ru": "Лицо"
+    },
+    {
+      "en": "Skin",
+      "ro": "Piele",
+      "ru": "Кожа"
+    },
+    {
+      "en": "HAIR",
+      "ro": "PĂR",
+      "ru": "ВОЛОСЫ"
+    },
+    {
+      "en": "Hairstyle",
+      "ro": "Freză",
+      "ru": "Причёска"
+    },
+    {
+      "en": "Colour",
+      "ro": "Culoare",
+      "ru": "Цвет"
+    },
+    {
+      "en": "ACCESSORIES",
+      "ro": "ACCESORII",
+      "ru": "АКСЕССУАРЫ"
+    },
+    {
+      "en": "Glasses",
+      "ro": "Ochelari",
+      "ru": "Очки"
+    },
+    {
+      "en": "Hat",
+      "ro": "Pălărie",
+      "ru": "Головной убор"
+    },
+    {
+      "en": "Mask",
+      "ro": "Mască",
+      "ru": "Маска"
+    },
+    {
+      "en": "Male",
+      "ro": "Masculin",
+      "ru": "Мужской"
+    },
+    {
+      "en": "Female",
+      "ro": "Feminin",
+      "ru": "Женский"
+    },
+    {
+      "en": "Light",
+      "ro": "Deschis",
+      "ru": "Светлый"
+    },
+    {
+      "en": "Natural",
+      "ro": "Natural",
+      "ru": "Натуральный"
+    },
+    {
+      "en": "Olive",
+      "ro": "Măsliniu",
+      "ru": "Оливковый"
+    },
+    {
+      "en": "Tan",
+      "ro": "Bronzat",
+      "ru": "Загорелый"
+    },
+    {
+      "en": "Dark",
+      "ro": "Închis",
+      "ru": "Тёмный"
+    },
+    {
+      "en": "Long hair",
+      "ro": "Păr lung",
+      "ru": "Длинные волосы"
+    },
+    {
+      "en": "Pigtails",
+      "ro": "Codițe",
+      "ru": "Хвостики"
+    },
+    {
+      "en": "Dreadlocks",
+      "ro": "Dreaduri",
+      "ru": "Дреды"
+    },
+    {
+      "en": "Bald",
+      "ro": "Fără păr",
+      "ru": "Без волос"
+    },
+    {
+      "en": "Short",
+      "ro": "Scurt",
+      "ru": "Короткие"
+    },
+    {
+      "en": "No glasses",
+      "ro": "Fără ochelari",
+      "ru": "Без очков"
+    },
+    {
+      "en": "No mask",
+      "ro": "Fără mască",
+      "ru": "Без маски"
+    },
+    {
+      "en": "None",
+      "ro": "Fără",
+      "ru": "Нет"
+    },
+    {
+      "en": "Style 1",
+      "ro": "Model 1",
+      "ru": "Вариант 1"
+    },
+    {
+      "en": "Style 2",
+      "ro": "Model 2",
+      "ru": "Вариант 2"
+    },
+    {
+      "en": "Style 3",
+      "ro": "Model 3",
+      "ru": "Вариант 3"
+    },
+    {
+      "en": "Style 4",
+      "ro": "Model 4",
+      "ru": "Вариант 4"
+    },
+    {
+      "en": "Original",
+      "ro": "Original",
+      "ru": "Исходный"
+    },
+    {
+      "en": "Black",
+      "ro": "Negru",
+      "ru": "Чёрный"
+    },
+    {
+      "en": "Brown",
+      "ro": "Șaten",
+      "ru": "Каштановый"
+    },
+    {
+      "en": "Blond",
+      "ro": "Blond",
+      "ru": "Светлый"
+    },
+    {
+      "en": "Copper",
+      "ro": "Arămiu",
+      "ru": "Медный"
+    },
+    {
+      "en": "Silver",
+      "ro": "Argintiu",
+      "ru": "Серебристый"
+    },
+    {
+      "en": "Pink",
+      "ro": "Roz",
+      "ru": "Розовый"
+    },
+    {
+      "en": "Blue",
+      "ro": "Albastru",
+      "ru": "Синий"
+    },
+    {
+      "en": "Red",
+      "ro": "Roșu",
+      "ru": "Красный"
+    },
+    {
+      "en": "Team",
+      "ro": "Echipă",
+      "ru": "Команда"
+    },
+    {
+      "en": "Full view",
+      "ro": "Vedere completă",
+      "ru": "В полный рост"
+    },
+    {
+      "en": "Face close-up",
+      "ro": "Apropie fața",
+      "ru": "Лицо крупно"
+    },
+    {
+      "en": "Save character",
+      "ro": "Salvează personajul",
+      "ru": "Сохранить персонажа"
+    },
+    {
+      "en": "Drag the astronaut to rotate.",
+      "ro": "Trage astronautul cu mouse-ul pentru a-l roti.",
+      "ru": "Перетаскивайте астронавта мышью, чтобы повернуть."
+    },
+    {
+      "en": "Could not load the wardrobe character.",
+      "ro": "Vestiarul nu a putut încărca personajul.",
+      "ru": "Не удалось загрузить персонажа в гардеробе."
+    },
+    {
+      "en": "Could not display this option.",
+      "ro": "Opțiunea nu a putut fi afișată.",
+      "ru": "Не удалось показать этот вариант."
+    },
+    {
+      "en": "CREW GUIDE",
+      "ro": "GHID DE BORD",
+      "ru": "ПАМЯТКА ЭКИПАЖА"
+    },
+    {
+      "en": "CREW GUIDE   ",
+      "ro": "GHID DE BORD   ",
+      "ru": "ПАМЯТКА ЭКИПАЖА   "
+    },
+    {
+      "en": "HOW TO PLAY  ",
+      "ro": "CUM SE JOACĂ  ",
+      "ru": "КАК ИГРАТЬ  "
+    },
+    {
+      "en": "Who's behind the visor?",
+      "ro": "Cine se ascunde în cască?",
+      "ru": "Кто скрывается за визором?"
+    },
+    {
+      "en": "One question reaches three opponents. Read each answer and choose HUMAN or AI.",
+      "ro": "Aceeași întrebare ajunge la trei adversari. Citește fiecare răspuns și alege OM sau AI.",
+      "ru": "Один вопрос получают три соперника. Прочитайте ответы и выберите ЧЕЛОВЕК или ИИ."
+    },
+    {
+      "en": "One ballot",
+      "ro": "Un singur buletin",
+      "ru": "Один бюллетень"
+    },
+    {
+      "en": "Choose for everyone who answered, then confirm. Your choices are your own.",
+      "ro": "Alege pentru toți cei care au răspuns, apoi confirmă. Alegerile tale sunt personale.",
+      "ru": "Выберите вариант для каждого ответившего и подтвердите. Ваши голоса индивидуальны."
+    },
+    {
+      "en": "Make them doubt",
+      "ro": "Fă-i să se îndoiască",
+      "ru": "Заставьте их сомневаться"
+    },
+    {
+      "en": "Try to fool the other team. An answer that's too perfect may give you away.",
+      "ro": "Când răspunzi, încearcă să păcălești echipa adversă. Un răspuns prea perfect te poate da de gol.",
+      "ru": "Постарайтесь обмануть соперников. Слишком идеальный ответ может вас выдать."
+    },
+    {
+      "en": "Think together",
+      "ro": "Gândește împreună",
+      "ru": "Думайте вместе"
+    },
+    {
+      "en": "In a match, hold F to talk to your team. The mic stays off while you type.",
+      "ro": "În meci, ține F pentru a vorbi cu echipa ta. Microfonul nu pornește cât timp scrii.",
+      "ru": "В матче удерживайте F для связи с командой. При вводе текста микрофон не включается."
+    },
+    {
+      "en": "Every choice counts",
+      "ro": "Fiecare alegere contează",
+      "ru": "Каждый выбор важен"
+    },
+    {
+      "en": "Correct guess: +1. Wrong guess: −1. Team points are the voters' average over three rounds.",
+      "ro": "O identificare corectă: +1. O greșeală: −1. Echipa primește media votanților, după trei runde.",
+      "ru": "Верный ответ: +1. Ошибка: −1. Очки команды — среднее голосующих за три раунда."
+    },
+    {
+      "en": "Three answers",
+      "ro": "Trei răspunsuri",
+      "ru": "Три ответа"
+    },
+    {
+      "en": "THREE ANSWERS",
+      "ro": "TREI RĂSPUNSURI",
+      "ru": "ТРИ ОТВЕТА"
+    },
+    {
+      "en": "One question goes to three opponents. Choose HUMAN or AI for each eligible respondent and confirm your ballot.",
+      "ro": "Aceeași întrebare merge la toți cei trei adversari. Alege OM sau AI pentru fiecare respondent eligibil și confirmă buletinul complet.",
+      "ru": "Один вопрос получают три соперника. Для каждой доступной цели выберите ЧЕЛОВЕК или ИИ и подтвердите бюллетень."
+    },
+    {
+      "en": "Look around",
+      "ro": "Privește în jur",
+      "ru": "Осмотритесь"
+    },
+    {
+      "en": "Hold right mouse at the table to look around. Release to return to the terminal.",
+      "ro": "Ține apăsat click dreapta la masă ca să vezi echipajul. Eliberează pentru a reveni la terminal.",
+      "ru": "За столом удерживайте правую кнопку мыши для осмотра. Отпустите, чтобы вернуться к терминалу."
+    },
+    {
+      "en": "When it's your turn",
+      "ro": "Când e rândul tău",
+      "ru": "Когда ваша очередь"
+    },
+    {
+      "en": "When answering, try to make the other team guess wrong.",
+      "ro": "Dacă răspunzi, încearcă să faci echipa adversă să voteze greșit.",
+      "ru": "Отвечая, постарайтесь запутать соперников."
+    },
+    {
+      "en": "Three rounds",
+      "ro": "Trei runde",
+      "ru": "Три раунда"
+    },
+    {
+      "en": "Each correct guess earns +1, each mistake −1. Teams get the voters' average. Play all six halves.",
+      "ro": "Fiecare identificare corectă aduce +1, fiecare greșeală −1. Echipa primește media votanților. Joacă toate cele șase jumătăți.",
+      "ru": "Каждый верный ответ даёт +1, ошибка −1. Команда получает среднее голосующих. Сыграйте все шесть половин."
+    },
+    {
+      "en": "BLUE TEAM",
+      "ro": "ECHIPA ALBASTRĂ",
+      "ru": "СИНЯЯ КОМАНДА"
+    },
+    {
+      "en": "RED TEAM",
+      "ro": "ECHIPA ROȘIE",
+      "ru": "КРАСНАЯ КОМАНДА"
+    },
+    {
+      "en": "TEAM A",
+      "ro": "ECHIPA A",
+      "ru": "КОМАНДА А"
+    },
+    {
+      "en": "TEAM B",
+      "ro": "ECHIPA B",
+      "ru": "КОМАНДА Б"
+    },
+    {
+      "en": "TEAM LINK",
+      "ro": "LEGĂTURĂ DE ECHIPĂ",
+      "ru": "СВЯЗЬ КОМАНДЫ"
+    },
+    {
+      "en": "LOCAL SIMULATION",
+      "ro": "SIMULARE LOCALĂ",
+      "ru": "ЛОКАЛЬНАЯ СИМУЛЯЦИЯ"
+    },
+    {
+      "en": "READY",
+      "ro": "PREGATIT",
+      "ru": "ГОТОВО"
+    },
+    {
+      "en": "ASK A QUESTION",
+      "ro": "PUNE ÎNTREBAREA",
+      "ru": "ЗАДАЙТЕ ВОПРОС"
+    },
+    {
+      "en": "Ask a question",
+      "ro": "Pune întrebarea",
+      "ru": "Задайте вопрос"
+    },
+    {
+      "en": "YOUR TURN TO ANSWER",
+      "ro": "E RÂNDUL TĂU SĂ RĂSPUNZI",
+      "ru": "ВАША ОЧЕРЕДЬ ОТВЕЧАТЬ"
+    },
+    {
+      "en": "QUESTION",
+      "ro": "ÎNTREBARE",
+      "ru": "ВОПРОС"
+    },
+    {
+      "en": "ANSWER",
+      "ro": "RĂSPUNS",
+      "ru": "ОТВЕТ"
+    },
+    {
+      "en": "RESULT",
+      "ro": "REZULTAT",
+      "ru": "РЕЗУЛЬТАТ"
+    },
+    {
+      "en": "Type here…",
+      "ro": "Scrie aici...",
+      "ru": "Напишите здесь…"
+    },
+    {
+      "en": "SEND",
+      "ro": "TRIMITE",
+      "ru": "ОТПРАВИТЬ"
+    },
+    {
+      "en": "SEND · ENTER",
+      "ro": "TRIMITE · ENTER",
+      "ru": "ОТПРАВИТЬ · ENTER"
+    },
+    {
+      "en": "PLEASE WAIT",
+      "ro": "ASTEAPTA",
+      "ru": "ОЖИДАНИЕ"
+    },
+    {
+      "en": "Waiting for answers…",
+      "ro": "Așteptăm răspunsurile…",
+      "ru": "Ждём ответы…"
+    },
+    {
+      "en": "Your answer has been sent.\n",
+      "ro": "Răspunsul tău a fost trimis.\n",
+      "ru": "Ваш ответ отправлен.\n"
+    },
+    {
+      "en": "Answer sent. Waiting for answers…",
+      "ro": "Răspuns trimis. Așteptăm răspunsurile…",
+      "ru": "Ответ отправлен. Ждём ответы…"
+    },
+    {
+      "en": "Your answer has been sent.\nWaiting for answers…",
+      "ro": "Răspunsul tău a fost trimis.\nAșteptăm răspunsurile…",
+      "ru": "Ваш ответ отправлен.\nЖдём ответы…"
+    },
+    {
+      "en": " asks the other team.",
+      "ro": " întreabă echipa adversă.",
+      "ru": " задаёт вопрос соперникам."
+    },
+    {
+      "en": " is preparing a question.",
+      "ro": " pregătește întrebarea.",
+      "ru": " готовит вопрос."
+    },
+    {
+      "en": "Team ",
+      "ro": "Echipa ",
+      "ru": "Команда "
+    },
+    {
+      "en": "Team {0} is preparing a question.",
+      "ro": "Echipa {0} pregătește întrebarea.",
+      "ru": "Команда {0} готовит вопрос."
+    },
+    {
+      "en": "Ask a question for all three opponents.",
+      "ro": "Pune o întrebare pentru toți cei trei adversari.",
+      "ru": "Задайте вопрос всем трём соперникам."
+    },
+    {
+      "en": "Type your answer at the terminal.",
+      "ro": "Scrie răspunsul tău la terminal.",
+      "ru": "Введите ответ на терминале."
+    },
+    {
+      "en": "Read the holograms above the astronauts.",
+      "ro": "Citește hologramele deasupra astronauților.",
+      "ru": "Прочитайте голограммы над астронавтами."
+    },
+    {
+      "en": "Look at the three astronauts.",
+      "ro": "Privește cei trei astronauți.",
+      "ru": "Посмотрите на трёх астронавтов."
+    },
+    {
+      "en": "Answer",
+      "ro": "Răspunde",
+      "ru": "Отвечает"
+    },
+    {
+      "en": "Asking",
+      "ro": "Întreabă",
+      "ru": "Задаёт вопрос"
+    },
+    {
+      "en": "Answered",
+      "ro": "A răspuns",
+      "ru": "Ответил"
+    },
+    {
+      "en": "VOTE HUMAN / AI",
+      "ro": "VOTEAZĂ OM / AI",
+      "ru": "ВЫБЕРИТЕ ЧЕЛОВЕК / ИИ"
+    },
+    {
+      "en": "IDENTIFY THE THREE ASTRONAUTS",
+      "ro": "VOTEAZĂ CEI TREI ASTRONAUȚI",
+      "ru": "ОПРЕДЕЛИТЕ ТРЁХ АСТРОНАВТОВ"
+    },
+    {
+      "en": "CHOOSE HUMAN / AI FOR EACH",
+      "ro": "ALEGE OM / AI PENTRU FIECARE",
+      "ru": "ВЫБЕРИТЕ ЧЕЛОВЕК / ИИ ДЛЯ КАЖДОГО"
+    },
+    {
+      "en": "IDENTIFY {0} RESPONDENTS · SCROLL",
+      "ro": "ALEGE {0} IDENTITĂȚI · DERULEAZĂ",
+      "ru": "ОПРЕДЕЛИТЕ {0} ЦЕЛИ · ПРОКРУТИТЕ"
+    },
+    {
+      "en": "Choose HUMAN or AI for each. Confirm once all three are selected.",
+      "ro": "Alege OM sau AI pentru fiecare. Confirmă după toate cele trei alegeri.",
+      "ru": "Для каждого выберите ЧЕЛОВЕК или ИИ. Затем подтвердите все три выбора."
+    },
+    {
+      "en": "Choose HUMAN or AI for each, then confirm your ballot.",
+      "ro": "Alege OM sau AI pentru fiecare, apoi confirmă buletinul.",
+      "ru": "Выберите ЧЕЛОВЕК или ИИ для каждого, затем подтвердите бюллетень."
+    },
+    {
+      "en": "HUMAN",
+      "ro": "OM",
+      "ru": "ЧЕЛОВЕК"
+    },
+    {
+      "en": "AI",
+      "ro": "AI",
+      "ru": "ИИ"
+    },
+    {
+      "en": "✓ HUMAN",
+      "ro": "✓ OM",
+      "ru": "✓ ЧЕЛОВЕК"
+    },
+    {
+      "en": "✓ AI",
+      "ro": "✓ AI",
+      "ru": "✓ ИИ"
+    },
+    {
+      "en": "CONFIRM · {0}/{1}",
+      "ro": "CONFIRMĂ · {0}/{1}",
+      "ru": "ПОДТВЕРДИТЬ · {0}/{1}"
+    },
+    {
+      "en": "CONFIRM ({0}/{1})",
+      "ro": "CONFIRMĂ ({0}/{1})",
+      "ru": "ПОДТВЕРДИТЬ ({0}/{1})"
+    },
+    {
+      "en": "SENDING…",
+      "ro": "SE TRIMITE…",
+      "ru": "ОТПРАВКА…"
+    },
+    {
+      "en": "VOTE RECORDED",
+      "ro": "VOT ÎNREGISTRAT",
+      "ru": "ГОЛОС ПРИНЯТ"
+    },
+    {
+      "en": "BALLOT RECORDED",
+      "ro": "BULETIN ÎNREGISTRAT",
+      "ru": "БЮЛЛЕТЕНЬ ПРИНЯТ"
+    },
+    {
+      "en": "Your ballot has been recorded.",
+      "ro": "Buletinul tău a fost înregistrat.",
+      "ru": "Ваш бюллетень принят."
+    },
+    {
+      "en": "TEAM ANSWERS",
+      "ro": "RĂSPUNSURILE ECHIPEI",
+      "ru": "ОТВЕТЫ КОМАНДЫ"
+    },
+    {
+      "en": "THE OTHER TEAM IS VOTING",
+      "ro": "ECHIPA ADVERSĂ VOTEAZĂ",
+      "ru": "СОПЕРНИКИ ГОЛОСУЮТ"
+    },
+    {
+      "en": "The other team is voting.",
+      "ro": "Echipa adversă votează.",
+      "ru": "Соперники голосуют."
+    },
+    {
+      "en": "The other team is voting…",
+      "ro": "Echipa adversă votează…",
+      "ru": "Соперники голосуют…"
+    },
+    {
+      "en": "Waiting for server confirmation…",
+      "ro": "Așteptăm confirmarea serverului…",
+      "ru": "Ждём подтверждения сервера…"
+    },
+    {
+      "en": "TIME'S UP",
+      "ro": "TIMP EXPIRAT",
+      "ru": "ВРЕМЯ ВЫШЛО"
+    },
+    {
+      "en": "No answer",
+      "ro": "Nu a răspuns",
+      "ru": "Не ответил"
+    },
+    {
+      "en": "Time's up · −1 personal point",
+      "ro": "Timp expirat · −1 punct personal",
+      "ru": "Время вышло · −1 личное очко"
+    },
+    {
+      "en": "Question not sent · {0} −1 point",
+      "ro": "Întrebarea nu a fost trimisă · {0} −1 punct",
+      "ru": "Вопрос не отправлен · {0} −1 очко"
+    },
+    {
+      "en": "Question not sent · −1 team point",
+      "ro": "Întrebarea nu a fost trimisă · −1 punct pentru echipă",
+      "ru": "Вопрос не отправлен · −1 очко команде"
+    },
+    {
+      "en": "Turn cancelled due to a technical issue",
+      "ro": "Tura anulată din cauza unei probleme tehnice",
+      "ru": "Ход отменён из-за технической ошибки"
+    },
+    {
+      "en": "REVEAL",
+      "ro": "DEZVĂLUIRE",
+      "ru": "РАСКРЫТИЕ"
+    },
+    {
+      "en": "Opening visors…",
+      "ro": "Se deschid vizierele…",
+      "ru": "Открываем визоры…"
+    },
+    {
+      "en": "Next half",
+      "ro": "Jumătatea următoare",
+      "ru": "Следующая половина"
+    },
+    {
+      "en": "FINISH",
+      "ro": "FINAL",
+      "ru": "ФИНАЛ"
+    },
+    {
+      "en": "FINAL RESULT",
+      "ro": "REZULTAT FINAL",
+      "ru": "ИТОГ МАТЧА"
+    },
+    {
+      "en": "YOU WIN",
+      "ro": "YOU WIN",
+      "ru": "ПОБЕДА"
+    },
+    {
+      "en": "YOU LOSE",
+      "ro": "YOU LOSE",
+      "ru": "ПОРАЖЕНИЕ"
+    },
+    {
+      "en": "DRAW",
+      "ro": "EGALITATE",
+      "ru": "НИЧЬЯ"
+    },
+    {
+      "en": "Match over",
+      "ro": "Meci încheiat",
+      "ru": "Матч окончен"
+    },
+    {
+      "en": "Match over.",
+      "ro": "Meci încheiat.",
+      "ru": "Матч окончен."
+    },
+    {
+      "en": "Match abandoned.",
+      "ro": "Meci abandonat.",
+      "ru": "Матч прерван."
+    },
+    {
+      "en": "Team {0} wins",
+      "ro": "Echipa {0} câștigă",
+      "ru": "Команда {0} побеждает"
+    },
+    {
+      "en": " by abandonment.",
+      "ro": " prin abandon.",
+      "ru": " из-за выхода соперника."
+    },
+    {
+      "en": "{0}/{1} halves · {2} rounds",
+      "ro": "{0}/{1} jumătăți · {2} runde",
+      "ru": "{0}/{1} половин · {2} раунда"
+    },
+    {
+      "en": "{0} · Round {1}/{2} · Half {3}/2",
+      "ro": "{0} · Runda {1}/{2} · Jumătatea {3}/2",
+      "ru": "{0} · Раунд {1}/{2} · Половина {3}/2"
+    },
+    {
+      "en": "{0} · Round {1}/3 · Half {2}/2",
+      "ro": "{0} · Runda {1}/3 · Jumătatea {2}/2",
+      "ru": "{0} · Раунд {1}/3 · Половина {2}/2"
+    },
+    {
+      "en": "Your team · {0}",
+      "ro": "Echipa ta · {0}",
+      "ru": "Ваша команда · {0}"
+    },
+    {
+      "en": "Blue {0} · Red {1}",
+      "ro": "Albastru {0} · Roșu {1}",
+      "ru": "Синие {0} · Красные {1}"
+    },
+    {
+      "en": "Points · correct / wrong · timeouts",
+      "ro": "Puncte · corecte / greșite · expirări",
+      "ru": "Очки · верно / неверно · пропуски"
+    },
+    {
+      "en": "Rematch",
+      "ro": "Revanșă",
+      "ru": "Реванш"
+    },
+    {
+      "en": "Offline demo",
+      "ro": "Demo offline",
+      "ru": "Офлайн-демо"
+    },
+    {
+      "en": "OFFLINE TEST",
+      "ro": "TEST OFFLINE",
+      "ru": "ОФЛАЙН-ТЕСТ"
+    },
+    {
+      "en": "OFFLINE SIMULATION · sample data",
+      "ro": "SIMULARE OFFLINE · date exemplu",
+      "ru": "ОФЛАЙН-СИМУЛЯЦИЯ · примеры"
+    },
+    {
+      "en": "One question for all three opponents.",
+      "ro": "O întrebare pentru toți cei trei adversari.",
+      "ru": "Один вопрос всем трём соперникам."
+    },
+    {
+      "en": "The three opponents are answering.",
+      "ro": "Cei trei adversari răspund.",
+      "ru": "Три соперника отвечают."
+    },
+    {
+      "en": "Your answer is sent. The other two are ready.",
+      "ro": "Răspunsul tău este trimis. Celelalte două răspunsuri sunt pregătite.",
+      "ru": "Ваш ответ отправлен. Два других ответа готовы."
+    },
+    {
+      "en": "Time's up · visual preview.\nRestart the demo to try again.\nOnline, the server applies the penalty and advances the turn.",
+      "ro": "Timp expirat · simulare vizuală.\nRepornește demo-ul pentru o nouă probă.\nÎn jocul online, serverul aplică penalizarea și continuă tura.",
+      "ru": "Время вышло · визуальный тест.\nПерезапустите демо для новой попытки.\nВ сети сервер назначает штраф и продолжает ход."
+    },
+    {
+      "en": "Back to demo",
+      "ro": "Înapoi la demo",
+      "ru": "Вернуться к демо"
+    },
+    {
+      "en": "Write a question for all three opponents.",
+      "ro": "Scrie o întrebare pentru toți cei trei adversari.",
+      "ru": "Напишите вопрос всем трём соперникам."
+    },
+    {
+      "en": "Write your answer. The demo supplies the other two.",
+      "ro": "Scrie răspunsul propriu. Demo-ul completează celelalte două răspunsuri.",
+      "ru": "Напишите свой ответ. Демо добавит два других."
+    },
+    {
+      "en": "View sample scoreboard",
+      "ro": "Vezi tabela de probă",
+      "ru": "Показать пример результатов"
+    },
+    {
+      "en": "Round 1 / 3 · Half 1 / 2",
+      "ro": "Runda 1 / 3 · Jumătatea 1 / 2",
+      "ru": "Раунд 1 / 3 · Половина 1 / 2"
+    },
+    {
+      "en": "What would you do with a day off on Earth?",
+      "ro": "Ce ai face dacă ai avea o zi liberă pe Pământ?",
+      "ru": "Что бы вы делали в выходной на Земле?"
+    },
+    {
+      "en": "I'd go to the beach. I miss water that doesn't float around the cabin.",
+      "ro": "M-aș duce la mare. Mi-e dor de apă care nu plutește prin cabină.",
+      "ru": "Поехал бы на море. Скучаю по воде, которая не летает по кабине."
+    },
+    {
+      "en": "To the beach. I miss water that doesn't float around the cabin.",
+      "ro": "La mare. Mi-e dor de apă care nu plutește prin cabină.",
+      "ru": "На море. Скучаю по воде, которая не летает по кабине."
+    },
+    {
+      "en": "I'd sleep in, then go for pizza with friends.",
+      "ro": "Aș dormi până târziu, apoi aș ieși cu prietenii la o pizza.",
+      "ru": "Выспался бы, а потом пошёл с друзьями на пиццу."
+    },
+    {
+      "en": "I'd sleep in, then go for pizza with friends.",
+      "ro": "Aș dormi până târziu, apoi aș ieși la o pizza cu prietenii.",
+      "ru": "Выспался бы, а потом пошёл с друзьями на пиццу."
+    },
+    {
+      "en": "First thing? A long shower. Without counting every drop.",
+      "ro": "Primul lucru? Un duș lung. Fără să număr fiecare picătură.",
+      "ru": "Первым делом? Долгий душ. Без подсчёта каждой капли."
+    },
+    {
+      "en": "A long shower. Without counting every drop.",
+      "ro": "Un duș lung. Fără să număr fiecare picătură.",
+      "ru": "Долгий душ. Без подсчёта каждой капли."
+    },
+    {
+      "en": "I'd take a break with the crew and have a coffee.",
+      "ro": "Aș lua o pauză cu echipa și o cafea.",
+      "ru": "Сделал бы перерыв с командой и выпил кофе."
+    },
+    {
+      "en": "I'd probably forget what I wanted to do and go back for my phone.",
+      "ro": "Probabil aș uita ce voiam să fac și m-aș întoarce după telefon.",
+      "ru": "Наверное, забыл бы, что хотел сделать, и вернулся за телефоном."
+    },
+    {
+      "en": "Answer + timer",
+      "ro": "Răspuns + timer",
+      "ru": "Ответ + таймер"
+    },
+    {
+      "en": "Missing human",
+      "ro": "Om absent",
+      "ru": "Человек не ответил"
+    },
+    {
+      "en": "Vote",
+      "ro": "Vot",
+      "ru": "Голосование"
+    },
+    {
+      "en": "Reset",
+      "ro": "Reset",
+      "ru": "Сброс"
+    },
+    {
+      "en": "1 Answer · 2 Question timeout · 3 Missing human",
+      "ro": "1 Răspuns · 2 Întrebare expirată · 3 Om absent",
+      "ru": "1 Ответ · 2 Время вопроса вышло · 3 Человек не ответил"
+    },
+    {
+      "en": "4 SYNC · 5 Reset · 6 AI timeout · 7 Vote",
+      "ro": "4 SYNC · 5 Reset · 6 AI timeout · 7 Vot",
+      "ru": "4 SYNC · 5 Сброс · 6 Сбой ИИ · 7 Голосование"
+    },
+    {
+      "en": "Turn cancelled due to a technical issue · no reveal",
+      "ro": "Tura anulată din cauza unei probleme tehnice · fără reveal",
+      "ru": "Ход отменён из-за технической ошибки · без раскрытия"
+    },
+    {
+      "en": "Simulated SYNC · deadline and submitted answer preserved",
+      "ro": "SYNC simulat · termenul și răspunsul trimis sunt păstrate",
+      "ru": "Тестовый SYNC · срок и отправленный ответ сохранены"
+    },
+    {
+      "en": "Simulated SYNC · countdown preserved",
+      "ro": "SYNC simulat · countdown păstrat",
+      "ru": "Тестовый SYNC · таймер сохранён"
+    },
+    {
+      "en": "Simulated ANSWER reset · new deadline, old answers cleared",
+      "ro": "Reset în ANSWER simulat · termen nou, răspunsurile vechi eliminate",
+      "ru": "Сброс ANSWER · новый срок, старые ответы удалены"
+    },
+    {
+      "en": "Question not sent · Blue −1 point (simulation)",
+      "ro": "Întrebarea nu a fost trimisă · Albastru −1 punct (simulare)",
+      "ru": "Вопрос не отправлен · Синие −1 очко (симуляция)"
+    },
+    {
+      "en": "New half · simulated reshuffle",
+      "ro": "Jumătate nouă · remapare simulată",
+      "ru": "Новая половина · тестовая перестановка"
+    },
+    {
+      "en": "Demo reveal · faces and names stay visible",
+      "ro": "Reveal de probă · fețele și numele rămân vizibile",
+      "ru": "Тестовое раскрытие · лица и имена остаются видны"
+    },
+    {
+      "en": "Overview",
+      "ro": "Cadru general",
+      "ru": "Общий вид"
+    },
+    {
+      "en": "Next astronaut",
+      "ro": "Urmatorul astronaut",
+      "ru": "Следующий астронавт"
+    },
+    {
+      "en": "Blackout demo",
+      "ro": "Blackout demo",
+      "ru": "Демо затемнения"
+    },
+    {
+      "en": "Slow camera: ON",
+      "ro": "Camera lenta: ON",
+      "ru": "Плавная камера: ВКЛ"
+    },
+    {
+      "en": "Slow camera: OFF",
+      "ro": "Camera lenta: OFF",
+      "ru": "Плавная камера: ВЫКЛ"
+    },
+    {
+      "en": "Crew showcase",
+      "ro": "Prezentare echipaj",
+      "ru": "Показ экипажа"
+    },
+    {
+      "en": "Astronauts / lounge preview / no multiplayer",
+      "ro": "Cosmonauti / lounge preview / fara multiplayer",
+      "ru": "Астронавты / предпросмотр / без мультиплеера"
+    },
+    {
+      "en": "OBSERVATION LOUNGE / VISUAL PROTOTYPE 01",
+      "ro": "OBSERVATION LOUNGE  /  VISUAL PROTOTYPE 01",
+      "ru": "ЗАЛ НАБЛЮДЕНИЯ / ВИЗУАЛЬНЫЙ ПРОТОТИП 01"
+    },
+    {
+      "en": "Visor: HUMAN",
+      "ro": "Viziera: HUMAN",
+      "ru": "Визор: ЧЕЛОВЕК"
+    },
+    {
+      "en": "Visor: AI",
+      "ro": "Viziera: AI",
+      "ru": "Визор: ИИ"
+    },
+    {
+      "en": "Close visor",
+      "ro": "Inchide viziera",
+      "ru": "Закрыть визор"
+    },
+    {
+      "en": "Expression: Auto",
+      "ro": "Expresie: Auto",
+      "ru": "Выражение: Авто"
+    },
+    {
+      "en": "Angry",
+      "ro": "Nervos",
+      "ru": "Злой"
+    },
+    {
+      "en": "Hands up",
+      "ro": "Mainile sus",
+      "ru": "Руки вверх"
+    },
+    {
+      "en": "Wave",
+      "ro": "Salut",
+      "ru": "Приветствие"
+    },
+    {
+      "en": "Male: won",
+      "ro": "Masculin: a castigat",
+      "ru": "Мужчина: победил"
+    },
+    {
+      "en": "Male: lost",
+      "ro": "Masculin: a pierdut",
+      "ru": "Мужчина: проиграл"
+    },
+    {
+      "en": "Female: won",
+      "ro": "Feminin: a castigat",
+      "ru": "Женщина: победила"
+    },
+    {
+      "en": "Female: lost",
+      "ro": "Feminin: a pierdut",
+      "ru": "Женщина: проиграла"
+    },
+    {
+      "en": "AI: fooled them",
+      "ro": "AI: i-a pacalit",
+      "ru": "ИИ: обманул всех"
+    },
+    {
+      "en": "AI: caught",
+      "ro": "AI: a fost prins",
+      "ru": "ИИ: раскрыт"
+    },
+    {
+      "en": "Happy",
+      "ro": "Bucuros",
+      "ru": "Радостный"
+    },
+    {
+      "en": "Furious",
+      "ro": "Furios",
+      "ru": "Яростный"
+    },
+    {
+      "en": "Confused",
+      "ro": "Confuz",
+      "ru": "Растерянный"
+    },
+    {
+      "en": "Crying",
+      "ro": "Plânge",
+      "ru": "Плачет"
+    },
+    {
+      "en": "Sly",
+      "ro": "Șiret",
+      "ru": "Хитрый"
+    },
+    {
+      "en": "In love",
+      "ro": "Îndrăgostit",
+      "ru": "Влюблённый"
+    },
+    {
+      "en": "Neutral",
+      "ro": "Neutru",
+      "ru": "Нейтральный"
+    },
+    {
+      "en": "Sad",
+      "ro": "Trist",
+      "ru": "Грустный"
+    },
+    {
+      "en": "Shouting",
+      "ro": "Strigă",
+      "ru": "Кричит"
+    },
+    {
+      "en": "Surprised",
+      "ro": "Surprins",
+      "ru": "Удивлённый"
+    },
+    {
+      "en": "Tongue out",
+      "ro": "Scoate limba",
+      "ru": "Показывает язык"
+    },
+    {
+      "en": "Relaxed",
+      "ro": "Relaxat",
+      "ru": "Расслабленный"
+    },
+    {
+      "en": "Calm",
+      "ro": "Calm",
+      "ru": "Спокойный"
+    },
+    {
+      "en": "Serious",
+      "ro": "Serios",
+      "ru": "Серьёзный"
+    },
+    {
+      "en": "Amazed",
+      "ro": "Uimit",
+      "ru": "Изумлённый"
+    },
+    {
+      "en": "Playful",
+      "ro": "Poznaș",
+      "ru": "Озорной"
+    },
+    {
+      "en": "Smiling",
+      "ro": "Zâmbitor",
+      "ru": "Улыбчивый"
+    },
+    {
+      "en": "Upset",
+      "ro": "Supărat",
+      "ru": "Расстроенный"
+    },
+    {
+      "en": "Dejected",
+      "ro": "Abătut",
+      "ru": "Подавленный"
+    },
+    {
+      "en": "CONTINUE DEMO",
+      "ro": "CONTINUA DEMONSTRATIA",
+      "ru": "ПРОДОЛЖИТЬ ДЕМО"
+    },
+    {
+      "en": "Terminal ",
+      "ro": "Terminalul ",
+      "ru": "Терминал "
+    },
+    {
+      "en": ".\nThe turn starts automatically.",
+      "ro": ".\nTura incepe automat.",
+      "ru": ".\nХод начинается автоматически."
+    },
+    {
+      "en": "WELCOME ABOARD, ",
+      "ro": "BUN VENIT LA BORD, ",
+      "ru": "ДОБРО ПОЖАЛОВАТЬ НА БОРТ, "
+    },
+    {
+      "en": "Back to menu",
+      "ro": "Înapoi la meniu",
+      "ru": "Вернуться в меню"
+    },
+    {
+      "en": "CREW FOUND",
+      "ro": "ECHIPAJ GĂSIT",
+      "ru": "ЭКИПАЖ НАЙДЕН"
+    },
+    {
+      "en": "Room available",
+      "ro": "Camera disponibilă",
+      "ru": "Комната доступна"
+    },
+    {
+      "en": "HOW TO PLAY",
+      "ro": "CUM SE JOACĂ",
+      "ru": "КАК ИГРАТЬ"
+    },
+    {
+      "en": "● LEADER · YOU",
+      "ro": "● LIDER · TU",
+      "ru": "● ЛИДЕР · ВЫ"
+    },
+    {
+      "en": "WELCOME ABOARD",
+      "ro": "BUN VENIT LA BORD",
+      "ru": "ДОБРО ПОЖАЛОВАТЬ НА БОРТ"
+    },
+    {
+      "en": "I'M HUMAN / CREW PROFILE",
+      "ro": "I'M HUMAN  /  CREW PROFILE",
+      "ru": "I'M HUMAN / ПРОФИЛЬ ЭКИПАЖА"
+    },
+    {
+      "en": "Invite a friend",
+      "ro": "Invită un prieten",
+      "ru": "Пригласить друга"
+    },
+    {
+      "en": "More fun with friends.\n\nEnter a nickname and send a demo invite.",
+      "ro": "Mai distractiv cu prietenii.\n\nScrie un nickname și trimite o invitație de probă.",
+      "ru": "С друзьями веселее.\n\nВведите ник и отправьте тестовое приглашение."
+    },
+    {
+      "en": "1 / 3 · demo party",
+      "ro": "1 / 3 · party de probă",
+      "ru": "1 / 3 · тестовая группа"
+    },
+    {
+      "en": "Crew",
+      "ro": "Echipaj",
+      "ru": "Экипаж"
+    },
+    {
+      "en": "OFFLINE TEST",
+      "ro": "TEST OFFLINE",
+      "ru": "ОФЛАЙН-ТЕСТ"
+    },
+    {
+      "en": "OBSERVATION LOUNGE / CREW LINK",
+      "ro": "OBSERVATION LOUNGE / CREW LINK",
+      "ru": "ЗАЛ НАБЛЮДЕНИЯ / СВЯЗЬ ЭКИПАЖА"
+    },
+    {
+      "en": "READY",
+      "ro": "PREGĂTIT",
+      "ru": "ГОТОВО"
+    },
+    {
+      "en": "{0} points",
+      "ro": "{0} puncte",
+      "ru": "{0} очков"
+    },
+    {
+      "en": "{0}  {1} points",
+      "ro": "{0}  {1} puncte",
+      "ru": "{0}  {1} очков"
+    },
+    {
+      "en": "CAM 03 / OBSERVATION",
+      "ro": "CAM 03  /  OBSERVAȚIE",
+      "ru": "КАМ 03 / НАБЛЮДЕНИЕ"
+    },
+    {
+      "en": "Question",
+      "ro": "Întrebare",
+      "ru": "Вопрос"
+    },
+    {
+      "en": "The other team's terminal.",
+      "ro": "Terminalul echipei adverse.",
+      "ru": "Терминал соперников."
+    },
+    {
+      "en": "CREW LINK / CREW",
+      "ro": "CREW LINK / ECHIPAJ",
+      "ru": "СВЯЗЬ / ЭКИПАЖ"
+    },
+    {
+      "en": "Lobby",
+      "ro": "Lobby",
+      "ru": "Лобби"
+    },
+    {
+      "en": "Enter your friend's nickname.",
+      "ro": "Scrie nickname-ul prietenului.",
+      "ru": "Введите ник друга."
+    },
+    {
+      "en": "Enter a name with 1–32 characters.",
+      "ro": "Introdu un nume de 1–32 de caractere.",
+      "ru": "Введите имя длиной 1–32 символа."
+    },
+    {
+      "en": "The server rejected the profile name.",
+      "ro": "Serverul a respins numele profilului.",
+      "ru": "Сервер отклонил имя профиля."
+    },
+    {
+      "en": "The server rejected the character appearance.",
+      "ro": "Serverul a respins aspectul personajului.",
+      "ru": "Сервер отклонил внешность персонажа."
+    },
+    {
+      "en": "Astronaut",
+      "ro": "Astronaut",
+      "ru": "Астронавт"
+    },
+    {
+      "en": "  ·  Room ",
+      "ro": "  ·  Camera ",
+      "ru": "  ·  Комната "
+    },
+    {
+      "en": "This phase has ended. Syncing…",
+      "ro": "Faza s-a încheiat. Sincronizăm…",
+      "ru": "Этот этап завершён. Синхронизация…",
+      "key": "error.INVALID_PHASE"
+    },
+    {
+      "en": "Time's up. Syncing…",
+      "ro": "Timp expirat. Sincronizăm…",
+      "ru": "Время вышло. Синхронизация…",
+      "key": "error.PHASE_EXPIRED"
+    },
+    {
+      "en": "You are no longer in this room.",
+      "ro": "Nu mai ești în această cameră.",
+      "ru": "Вы больше не в этой комнате.",
+      "key": "error.NOT_IN_ROOM"
+    },
+    {
+      "en": "This room no longer exists.",
+      "ro": "Camera nu mai există.",
+      "ru": "Эта комната больше не существует.",
+      "key": "error.ROOM_NOT_FOUND"
+    },
+    {
+      "en": "Your answer has already been sent.",
+      "ro": "Răspunsul tău a fost deja trimis.",
+      "ru": "Ваш ответ уже отправлен.",
+      "key": "error.ALREADY_ANSWERED"
+    },
+    {
+      "en": "Your vote has already been recorded.",
+      "ro": "Votul tău a fost deja înregistrat.",
+      "ru": "Ваш голос уже принят.",
+      "key": "error.ALREADY_VOTED"
+    },
+    {
+      "en": "Complete all eligible choices before confirming.",
+      "ro": "Alege pentru toate țintele eligibile înainte de confirmare.",
+      "ru": "Выберите варианты для всех доступных целей.",
+      "key": "error.INVALID_BALLOT"
+    },
+    {
+      "en": "It is not your turn.",
+      "ro": "Nu este rândul tău.",
+      "ru": "Сейчас не ваша очередь.",
+      "key": "error.NOT_YOUR_TURN"
+    },
+    {
+      "en": "You are not answering this turn.",
+      "ro": "Nu răspunzi în această tură.",
+      "ru": "В этом ходу отвечаете не вы.",
+      "key": "error.NOT_RESPONDENT"
+    },
+    {
+      "en": "You cannot vote this turn.",
+      "ro": "Nu poți vota în această tură.",
+      "ru": "Вы не голосуете в этом ходу.",
+      "key": "error.NOT_ELIGIBLE_VOTER"
+    },
+    {
+      "en": "The turn changed. Syncing…",
+      "ro": "Tura s-a schimbat. Sincronizăm…",
+      "ru": "Ход изменился. Синхронизация…",
+      "key": "error.STALE_TURN"
+    },
+    {
+      "en": "This session is connected elsewhere.",
+      "ro": "Sesiunea este conectată în altă parte.",
+      "ru": "Эта сессия подключена на другом устройстве.",
+      "key": "error.SESSION_IN_USE"
+    },
+    {
+      "en": "Sign in again to continue.",
+      "ro": "Autentifică-te din nou.",
+      "ru": "Войдите снова, чтобы продолжить.",
+      "key": "error.UNAUTHENTICATED"
+    },
+    {
+      "en": "This room is full.",
+      "ro": "Camera este plină.",
+      "ru": "Комната заполнена.",
+      "key": "error.ROOM_FULL"
+    },
+    {
+      "en": "Too many requests. Please wait.",
+      "ro": "Prea multe cereri. Așteaptă puțin.",
+      "ru": "Слишком много запросов. Подождите.",
+      "key": "error.RATE_LIMITED"
+    },
+    {
+      "en": "Something went wrong. Please try again.",
+      "ro": "A apărut o problemă. Încearcă din nou.",
+      "ru": "Произошла ошибка. Попробуйте ещё раз.",
+      "key": "error.ERROR"
+    }
+  ]
+}

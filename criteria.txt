@@ -1,0 +1,17 @@
+I’m human - o joaca de tip multiplayer, unde se vor conecta cativa oameni, si se va crea 2 echipe, dintre care jucatori vor fi cativa oameni reali, cativa npc cu modele AI in spate.
+Ideea maciului este sa joci mafia, pe ture, fiecare echipa pregateste o intrebare, dupa care aleatoriu se alege cine din echipa adversa sa raspunda, poate raspunde AI poate raspunde un om, dupa care echipa alege ce a fost acel player, un AI sau un om real in baza raspunsului.
+
+Joaca se dezvolta in Unity, va fi 3D, jucatorii stau la masa, intro nava cosmica ceva si imbracati in cosmonauti gen.
+
+Vreau sa fie si efecte de camera cand cineva raspunde, dupa care iar se pune camera iar pe scena.
+
+Vor mai fi poate ceva emotii pe care le poti activa, aici inca trebuie de gandit.
+
+In menu-ul principal, vreau sa fie careva setari basic, si ceva setari legae de caracterul care il ai, ca ma gandesc sa poti castiga si cumpara skinuri pentru joc. Dupa care sa fie ceva legat de cautare match sau creare server (TBD). Menu-ul tot va fi o scena ceva 3D poate cu camera cum se misca, ceva gen cinematic tot.
+
+Jocul trebuie sa fie cu o atmosfera prietenoasa, si aici ma refer la camera, lumini si sunete.
+Momentan am niste asseturi pentru caractere si scene pe care le voi atasa in folderul jocului.
+
+Deci cand se incepe maciul cineva aliatoriu incepe, si pregateste intrebarea, dupa care aleatoriu se alege cine raspunde. AI-ul trebuie sa aiba un prompt bunicel, sa se straduie sa raspunda ca un om. Dupa ce cineva raspunde corect, ca a fost AI sau OM, acel player iesa din joc, dar ramane pentru votare. Excluderea (selectarea ca e AI sau OM) se face prin vot de catre playeri, AI-ul nu participa aici.
+
+Dupa aceea cine castiga primeste careva raiting, care se va lua in calcul si in baza la cat a supravetuit in joc.

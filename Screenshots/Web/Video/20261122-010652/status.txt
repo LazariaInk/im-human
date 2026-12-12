@@ -1,0 +1,2 @@
+FAILED: System.InvalidOperationException: Video encoder rejected a frame.
+  at ImHuman.EditorTools.WebDanceExport.Tick () [0x0017e] in D:\Workspace\temp\I'm Human\Assets\Editor\WebDanceExport.cs:80 

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ac0692a3734e38b12997a827ff848f, type: 3}
+  m_Name: AvatarPortraitAssets
+  m_EditorClassIdentifier: 
+  male: {fileID: 919132149155446097, guid: 9731d8c3a1a6c1d48b87cfa1967505b2, type: 3}
+  female: {fileID: 919132149155446097, guid: becf17e664e3f674aaf58f124706786c, type: 3}

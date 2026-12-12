@@ -1,0 +1,37 @@
+# Unity-generated state and local exports
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Bb]uild/
+/[Bb]uilds/
+/UserSettings/
+/ProfilerCaptures/
+/MemoryCaptures/
+/Recordings/
+/AssetReview/
+/.vs/
+/.idea/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.pidb
+*.booproj
+*.svd
+*.opendb
+*.VC.db
+*.log
+.DS_Store
+Thumbs.db
+# Secrets must not be stored in the Unity client
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12

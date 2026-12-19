@@ -9,6 +9,8 @@ namespace ImHuman.Presentation
         public int head, skin, hair, eyes;
         public bool useSunbox;
         public int miniSkin, miniHair, miniFace, miniGlasses, miniHat, miniMask, miniHairColor;
+        // Face kit choices: 0 = automatic (derived from the rest of the appearance), k = catalog entry k - 1.
+        public int miniEyes, miniIris, miniBrows, miniLips;
         public float eyeSize, nose, mouth;
 
         internal static AvatarAppearance DefaultMini => new AvatarAppearance { hair = 1, miniHair = 3, miniSkin = 1 };

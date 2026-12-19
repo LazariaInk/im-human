@@ -49,7 +49,12 @@ namespace ImHuman.Online
 
         private static void Tick()
         {
-            foreach (var session in sessions.ToArray()) session.Tick(EditorApplication.timeSinceStartup);
+            foreach (var session in sessions.ToArray())
+            {
+                session.Tick(EditorApplication.timeSinceStartup);
+                // No scenes here: this test covers match rules. See SceneSyncVerification for loading.
+                session.ConfirmScene();
+            }
         }
 
         private static void Report(string text) { results += text + Environment.NewLine; Debug.Log(text); }
@@ -96,6 +101,7 @@ namespace ImHuman.Online
             foreach (var session in clients.Skip(1)) await Command(session, "JOIN_ROOM", roomRef);
             await VerifyCommunication(clients);
             await Wait(() => clients.All(s => s.Room?.match?.mode == "THREE_RESPONDENTS"), "60-second countdown", 80);
+            await Wait(() => clients.All(s => s.Room.phase == "QUESTION"), "all scenes confirmed");
             var expectedTeam = new Dictionary<string, float> { ["BLUE"] = 0, ["RED"] = 0 };
             var expectedPlayers = clients.ToDictionary(s => $"Test{count}_{clients.IndexOf(s)}", _ => 0);
             var previousIds = new HashSet<string>();
@@ -196,7 +202,7 @@ namespace ImHuman.Online
             await Resume(clients[0]);
             Check(clients[0].Room.phase == "FINISHED" && clients[0].Room.match.result.respondents.Length == 3, "final resume");
             clients[0].TurnCommand("DEV_RESET_ROOM");
-            await Wait(() => clients.All(c => c.Room?.match == null), "rematch");
+            await Wait(() => clients.All(c => string.IsNullOrEmpty(c.Room?.matchId)), "rematch");
             Report($"PASS {count} humans: six halves, three answers, mixed ballots, rotated IDs, profiles, lobby/team chat+PCM, resume, final and rematch.");
             foreach (var client in clients) { client.Dispose(); sessions.Remove(client); }
         }
@@ -209,7 +215,8 @@ namespace ImHuman.Online
             var voiceHandlers = new List<Action<byte[]>>();
             string text = "Probe" + Guid.NewGuid().ToString("N");
             var sender = clients[0];
-            var match = sender.Room.match;
+            // JsonUtility materializes the lobby's null match as an empty object; matchId is authoritative.
+            var match = string.IsNullOrEmpty(sender.Room.matchId) ? null : sender.Room.match;
             string team = match?.participants.Single(p => p.participantId == match.selfId).team;
             bool[] recipients = clients.Select(client => match == null ||
                 client.Room.match.participants.Single(p => p.participantId == client.Room.match.selfId).team == team).ToArray();

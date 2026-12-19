@@ -35,3 +35,5 @@ Thumbs.db
 *.key
 *.pfx
 *.p12
+# Blender automatic backup files (editable .blend sources are included)
+*.blend[0-9]

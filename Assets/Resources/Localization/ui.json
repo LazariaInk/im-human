@@ -2055,6 +2055,217 @@
       "ro": "A apărut o problemă. Încearcă din nou.",
       "ru": "Произошла ошибка. Попробуйте ещё раз.",
       "key": "error.ERROR"
+    },
+    {
+      "en": "Preparing the location",
+      "ro": "Pregătim locația",
+      "ru": "Готовим локацию"
+    },
+    {
+      "en": "Returning on board",
+      "ro": "Revenim la bord",
+      "ru": "Возвращаемся на борт"
+    },
+    {
+      "en": "BOARDING",
+      "ro": "ÎMBARCARE",
+      "ru": "ПОСАДКА"
+    },
+    {
+      "en": "Loading the location… {0}%",
+      "ro": "Încărcăm locația… {0}%",
+      "ru": "Загружаем локацию… {0}%"
+    },
+    {
+      "en": "The crew is taking their seats…",
+      "ro": "Echipajul își ocupă locurile…",
+      "ru": "Экипаж занимает места…"
+    },
+    {
+      "en": "Waiting for the other players…",
+      "ro": "Așteptăm ceilalți jucători…",
+      "ru": "Ждём остальных игроков…"
+    },
+    {
+      "en": "{0} / {1} players ready",
+      "ro": "{0} / {1} jucători pregătiți",
+      "ru": "Готовы игроки: {0} / {1}"
+    },
+    {
+      "en": "Leave match",
+      "ro": "Părăsește meciul",
+      "ru": "Покинуть матч"
+    },
+    {
+      "en": "Available",
+      "ro": "Disponibilă",
+      "ru": "Доступна"
+    },
+    {
+      "en": "Full",
+      "ro": "Plină",
+      "ru": "Заполнена"
+    },
+    {
+      "en": "In match",
+      "ro": "În meci",
+      "ru": "Идёт матч"
+    },
+    {
+      "en": "This version of the game does not have the location chosen by the server. Update the game.",
+      "ro": "Versiunea ta de joc nu are locația aleasă de server. Actualizează jocul.",
+      "ru": "В вашей версии игры нет локации, выбранной сервером. Обновите игру.",
+      "key": "error.SCENE_UNKNOWN"
+    },
+    {
+      "en": "The location is missing from this build.",
+      "ro": "Locația lipsește din acest build.",
+      "ru": "Локация отсутствует в этой сборке.",
+      "key": "error.SCENE_NOT_IN_BUILD"
+    },
+    {
+      "en": "The location could not be loaded.",
+      "ro": "Locația nu a putut fi încărcată.",
+      "ru": "Не удалось загрузить локацию.",
+      "key": "error.SCENE_LOAD_FAILED"
+    },
+    {
+      "en": "The crew could not be prepared.",
+      "ro": "Echipajul nu a putut fi pregătit.",
+      "ru": "Не удалось подготовить экипаж.",
+      "key": "error.SCENE_INIT_FAILED"
+    },
+    {
+      "en": "The server expects a different location.",
+      "ro": "Serverul așteaptă altă locație.",
+      "ru": "Сервер ожидает другую локацию.",
+      "key": "error.SCENE_MISMATCH"
+    },
+    {
+      "en": "This match is no longer active.",
+      "ro": "Acest meci nu mai este activ.",
+      "ru": "Этот матч больше не активен.",
+      "key": "error.STALE_MATCH"
+    },
+    {
+      "en": "Eyes",
+      "ro": "Ochi",
+      "ru": "Глаза"
+    },
+    {
+      "en": "Eye color",
+      "ro": "Culoare ochi",
+      "ru": "Цвет глаз"
+    },
+    {
+      "en": "Eyebrows",
+      "ro": "Sprâncene",
+      "ru": "Брови"
+    },
+    {
+      "en": "Lips",
+      "ro": "Buze",
+      "ru": "Губы"
+    },
+    {
+      "en": "Automatic",
+      "ro": "Automat",
+      "ru": "Автоматически"
+    },
+    {
+      "en": "Round",
+      "ro": "Rotunzi",
+      "ru": "Круглые"
+    },
+    {
+      "en": "Oval",
+      "ro": "Ovali",
+      "ru": "Овальные"
+    },
+    {
+      "en": "Sleepy",
+      "ro": "Somnoroși",
+      "ru": "Сонные"
+    },
+    {
+      "en": "Blue",
+      "ro": "Albaștri",
+      "ru": "Голубые"
+    },
+    {
+      "en": "Green",
+      "ro": "Verzi",
+      "ru": "Зелёные"
+    },
+    {
+      "en": "Brown",
+      "ro": "Căprui",
+      "ru": "Карие"
+    },
+    {
+      "en": "Amber",
+      "ro": "Chihlimbar",
+      "ru": "Янтарные"
+    },
+    {
+      "en": "Gray",
+      "ro": "Gri",
+      "ru": "Серые"
+    },
+    {
+      "en": "Violet",
+      "ro": "Violet",
+      "ru": "Фиолетовые"
+    },
+    {
+      "en": "Thin",
+      "ro": "Subțiri",
+      "ru": "Тонкие"
+    },
+    {
+      "en": "Thick",
+      "ro": "Groase",
+      "ru": "Густые"
+    },
+    {
+      "en": "Arched",
+      "ro": "Arcuite",
+      "ru": "Дугообразные"
+    },
+    {
+      "en": "Straight",
+      "ro": "Drepte",
+      "ru": "Прямые"
+    },
+    {
+      "en": "Short",
+      "ro": "Scurte",
+      "ru": "Короткие"
+    },
+    {
+      "en": "Fluffy",
+      "ro": "Pufoase",
+      "ru": "Пушистые"
+    },
+    {
+      "en": "Quirky",
+      "ro": "Jucăușe",
+      "ru": "Озорные"
+    },
+    {
+      "en": "Bold",
+      "ro": "Accentuate",
+      "ru": "Выразительные"
+    },
+    {
+      "en": "Medium",
+      "ro": "Medii",
+      "ru": "Средние"
+    },
+    {
+      "en": "Full",
+      "ro": "Pline",
+      "ru": "Пухлые"
     }
   ]
 }

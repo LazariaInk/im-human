@@ -9,6 +9,12 @@ namespace ImHuman.Presentation
     {
         public Camera previewCamera;
         public Transform[] seats;
+        [SerializeField] private GameObject terminalMonitorPrefab;
+        [SerializeField] private bool cabinHolograms;
+        [SerializeField, Tooltip("Keeps the voting camera in front of the own row in narrow rooms. 0 = no limit.")]
+        private float maxRowDistance;
+        internal GameObject TerminalMonitorPrefab => terminalMonitorPrefab;
+        internal bool CabinHolograms => cabinHolograms;
         public bool IsTurnDemoActive { get; set; }
         public bool OnlineMode { get; set; }
         internal bool CleanCapture { get; set; }
@@ -247,6 +253,11 @@ namespace ImHuman.Presentation
         {
             SetTableHologramVisible(true);
             showingOverview = false;
+            if (cabinHolograms)
+            {
+                FocusCabinTerminal(screen);
+                return;
+            }
             // Physical approach to the screen; the UI stays in world space.
             float distance = Mathf.Max(0.72f, 0.62f / (2f * Mathf.Tan(previewCamera.fieldOfView * Mathf.Deg2Rad / 2f) * 0.72f));
             targetPosition = screen.position + screen.forward * distance;
@@ -264,6 +275,11 @@ namespace ImHuman.Presentation
         {
             seatedLookEnabled = true;
             showingOverview = false;
+            if (cabinHolograms)
+            {
+                FocusCabinTerminal(screen);
+                return;
+            }
             // Lift the eye line just above the monitor so the opposite helmets clear its top edge.
             float distance = writing ? 1.02f : 1.15f;
             Vector3 towardsCrew = Vector3.ProjectOnPlane(-screen.forward, Vector3.up).normalized;
@@ -271,6 +287,13 @@ namespace ImHuman.Presentation
                              Vector3.up * (writing ? .64f : .73f);
             Vector3 lookAt = screen.position + towardsCrew * (writing ? .42f : .85f);
             targetRotation = Quaternion.LookRotation(lookAt - targetPosition);
+        }
+
+        private void FocusCabinTerminal(Transform screen)
+        {
+            // Stay between the helmet and the projection in the narrow cabin.
+            targetPosition = screen.position + screen.forward * .50f + Vector3.up * .10f;
+            targetRotation = Quaternion.LookRotation(screen.position - targetPosition, screen.up);
         }
 
         public IEnumerator ApproachRespondent(Transform seat)
@@ -314,6 +337,8 @@ namespace ImHuman.Presentation
             float width = 1.6f;
             foreach (var seat in row) width = Mathf.Max(width, Mathf.Abs(seat.position.x - focus.x) * 2 + 1.8f);
             float distance = Mathf.Max(3.1f, width / (2 * Mathf.Tan(previewCamera.fieldOfView * Mathf.Deg2Rad / 2) * previewCamera.aspect));
+            if (cabinHolograms) distance += .4f;
+            if (maxRowDistance > 0) distance = Mathf.Min(distance, maxRowDistance);
             targetPosition = focus + row[0].forward * distance + Vector3.up * .55f;
             targetRotation = Quaternion.LookRotation(focus - targetPosition);
         }
@@ -400,7 +425,7 @@ namespace ImHuman.Presentation
             var subtitle = new GUIStyle(GUI.skin.label) { fontSize = 14 };
             GUI.Label(new Rect(30, 22, 700, 50), "I'M HUMAN", title);
             GUI.Label(new Rect(32, 71, 850, 30), ImHuman.Localization.UiLocale.T("OBSERVATION LOUNGE  /  VISUAL PROTOTYPE 01"), subtitle);
-            if (!offlineMode)
+            if (!offlineMode || (cabinHolograms && IsTurnDemoActive))
             {
                 GUI.matrix = Matrix4x4.identity;
                 return;

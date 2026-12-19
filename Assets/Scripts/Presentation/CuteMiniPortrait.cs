@@ -32,7 +32,11 @@ namespace ImHuman.Presentation
             new Color(.69f, .49f, .38f), new Color(.47f, .31f, .24f)
         };
 
-        internal static GameObject Create(Transform parent, AvatarAppearance appearance, Bounds visorOpening, bool fitToHelmet = true)
+        // Helmet-local placement of the portrait root, calibrated in the character preview.
+        // Raised 2.25 units (from y -17.2) so the mouth clears the helmet collar at the reveal camera.
+        internal static readonly Vector3 HelmetOffset = new(-.2f, -14.95f, -2.9f);
+
+        internal static GameObject Create(Transform parent, AvatarAppearance appearance, Bounds visorOpening, bool fitToHelmet = true, bool faceKit = true)
         {
             var model = Resources.Load<GameObject>(Models + "Heads/Head");
             string gender = appearance.head == 1 ? "Female" : "Male";
@@ -64,7 +68,7 @@ namespace ImHuman.Presentation
 
             // Shared helmet-local fit calibrated in the character preview.
             root.transform.SetParent(parent, false);
-            root.transform.SetLocalPositionAndRotation(new Vector3(-.2f, -17.2f, -2.9f),
+            root.transform.SetLocalPositionAndRotation(HelmetOffset,
                 Quaternion.Euler(8.129f, -18.629f, -2.783f));
             root.transform.localScale = new Vector3(27.64447f, 30.77106f, 27.4173f);
             if (fitToHelmet)
@@ -86,6 +90,21 @@ namespace ImHuman.Presentation
             }
             foreach (var renderer in skull.GetComponentsInChildren<Renderer>(true))
                 renderer.SetPropertyBlock(tint);
+            // The original face kit replaces the stock face everywhere; the stock face stays only if the kit is missing.
+            // A face kit problem must never break the match flow: log it and keep the stock face.
+            try
+            {
+                var look = faceKit ? ImHuman.Presentation.Faces.CuteFaceRevealReactions.LookFor(appearance) : null;
+                if (look != null)
+                    ImHuman.Presentation.Faces.CuteFaceKit.ReplaceMiniFace(root, look)?.GetComponent<ImHuman.Presentation.Faces.CuteFaceEmotePlayer>()
+                        ?.Set(ImHuman.Presentation.Faces.CuteFaceRevealReactions.EmotionForMiniFace(appearance.miniFace));
+            }
+            catch (System.Exception error)
+            {
+                Debug.LogException(error);
+                foreach (var partial in root.GetComponentsInChildren<ImHuman.Presentation.Faces.CuteFaceKit>(true))
+                    if (partial != null) Object.Destroy(partial.gameObject);
+            }
             return root;
         }
     }

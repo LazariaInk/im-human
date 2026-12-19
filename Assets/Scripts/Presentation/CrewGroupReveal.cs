@@ -11,6 +11,11 @@ namespace ImHuman.Presentation
         private readonly List<HelmetRevealView> opened = new();
         private readonly HashSet<string> openedIds = new();
         private int animations;
+        private int round;
+        private readonly Dictionary<string, Faces.CuteFaceEmotePlayer> faces = new();
+
+        /// <summary>Demo only for now: Cute Mini respondents get the original face kit and a reaction emotion.</summary>
+        internal bool useFaceKit = true;   // reveal reactions on the original face kit (online and demo)
         private ShipAudioDirector focusedAudio;
 
         internal IEnumerator Play(ShipPreviewController cameraRig, ShipAudioDirector audio, ShipMatch match,
@@ -21,6 +26,8 @@ namespace ImHuman.Presentation
             cameraRig.StopSeatedLook();
             cameraRig.FrameCrewRow(match.askingTeam == "BLUE" ? 1 : 0);
             var results = match.result?.respondents ?? Array.Empty<RespondentResult>();
+            // From the server turn, not a local counter, so every client (also after a reconnect) picks the same reaction.
+            round = match.round * 2 + match.half;
             foreach (var result in results)
             {
                 if (openedIds.Contains(result.respondentId)) continue;
@@ -32,6 +39,7 @@ namespace ImHuman.Presentation
                     var appearance = result.appearance?.ForReveal() ?? AvatarAppearance.DefaultMini;
                     appearance.miniFace = result.identified ? 13 : 7;
                     view.SetPortrait(appearance);
+                    AttachFace(view, appearance, result);
                 }
                 opened.Add(view);
                 openedIds.Add(result.respondentId);
@@ -55,6 +63,8 @@ namespace ImHuman.Presentation
                 var buddy = findSeat(result.respondentId)?.GetComponent<SpaceBuddySeatPreview>();
                 buddy?.Helmet?.SetAiOutcome(!respondentWon);
                 buddy?.Idle?.SetActivity(respondentWon ? CrewActivity.Celebrate : CrewActivity.Angry);
+                if (faces.TryGetValue(result.respondentId, out var face) && face != null)
+                    SafePlay(face, Faces.CuteFaceRevealReactions.EmotionFor(respondentWon, false, result.respondentId, round));
                 float duration = audio?.RespondentReaction(result.identity == "HUMAN", result.appearance?.head == 1, respondentWon) ?? 0;
                 reactionDuration = Mathf.Max(reactionDuration, duration + .12f);
             }
@@ -69,6 +79,8 @@ namespace ImHuman.Presentation
             if (result.timedOut && result.identity == "HUMAN")
             {
                 view.GetComponent<SpaceBuddySeatPreview>()?.Idle?.SetActivity(CrewActivity.Angry);
+                if (faces.TryGetValue(result.respondentId, out var face) && face != null)
+                    SafePlay(face, Faces.CuteFaceRevealReactions.EmotionFor(false, true, result.respondentId, round));
                 audio?.RespondentReaction(true, result.appearance?.head == 1, false);
             }
             animations--;
@@ -85,6 +97,7 @@ namespace ImHuman.Presentation
                 var appearance = result.appearance?.ForReveal() ?? AvatarAppearance.DefaultMini;
                 appearance.miniFace = 13;
                 view.SetPortrait(appearance);
+                AttachFace(view, appearance, result);
                 opened.Add(view);
                 animations++;
                 StartCoroutine(OpenEarly(view, result, ship.previewCamera, ship.GetComponent<ShipAudioDirector>()));
@@ -97,8 +110,27 @@ namespace ImHuman.Presentation
             view.ShowNameTag(camera, result.nickname, true, ImHuman.Localization.UiLocale.T("Timp expirat · −1 punct personal"));
         }
 
+        private static void SafePlay(Faces.CuteFaceEmotePlayer face, string emotion)
+        {
+            try { face.Play(emotion, -1); }
+            catch (Exception error) { Debug.LogException(error); }   // a face problem must not stop the reveal coroutine
+        }
+
+        private void AttachFace(HelmetRevealView view, AvatarAppearance appearance, RespondentResult result)
+        {
+            faces.Remove(result.respondentId);
+            if (!useFaceKit || appearance.useSunbox) return;
+            try
+            {
+                var face = view.UseFaceKit(Faces.CuteFaceRevealReactions.LookFor(appearance, result.respondentId));
+                if (face != null) faces[result.respondentId] = face;
+            }
+            catch (Exception error) { Debug.LogException(error); }   // the reveal continues with the stock face
+        }
+
         internal void Close()
         {
+            faces.Clear();
             StopAllCoroutines();
             focusedAudio?.SetRevealFocus(false);
             focusedAudio = null;

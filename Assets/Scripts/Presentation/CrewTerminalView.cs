@@ -36,31 +36,29 @@ namespace ImHuman.Presentation
         private Text answerText;
         private ScrollRect answerScroll;
         private Text scoreLabel;
-        private GameObject monitorBody, screenGlass;
+        private GameObject monitorHousing;
+        private bool projected;
         private Text phaseTimerLabel;
         private Image phaseTimerTrack, phaseTimerFill;
 
-        public void Build(Camera camera, int team, bool online = false, ShipAudioDirector audio = null)
+        public void Build(ShipPreviewController ship, int team, bool online = false, ShipAudioDirector audio = null)
         {
             if (Screen != null) return;
             this.online = online;
-            Material hull = Mat(new Color(0.13f, 0.21f, 0.28f));
-            Material dark = Mat(new Color(0.012f, 0.04f, 0.065f));
-            Material cyan = Mat(CrewUiTheme.Accent, true);
+            projected = ship.CabinHolograms;
             Transform terminal = new GameObject("Crew Link - physical terminal").transform;
             terminal.SetParent(transform, false);
             TeamName = online ? (team == 0 ? "BLUE" : "RED") : (team == 0 ? ImHuman.Localization.UiLocale.T("ECHIPA A") : ImHuman.Localization.UiLocale.T("ECHIPA B"));
             terminal.name = "Terminal " + TeamName;
             terminal.position = new Vector3(0, 1.13f, team == 0 ? -0.88f : 0.88f);
             terminal.rotation = Quaternion.Euler(-10, team == 0 ? 180 : 0, 0);
-            Part("Foot", terminal, new Vector3(0, .04f, -.02f), new Vector3(.65f, .08f, .4f), hull);
-            Part("Stand", terminal, new Vector3(0, .2f, -.05f), new Vector3(.12f, .34f, .12f), hull);
-            monitorBody = Part("Monitor body", terminal, new Vector3(0, .56f, 0), new Vector3(1.17f, .82f, .12f), hull);
-            screenGlass = Part("Screen glass", terminal, new Vector3(0, .58f, .071f), new Vector3(1.04f, .65f, .025f), dark);
-            Part("Status light", terminal, new Vector3(0, .22f, .08f), new Vector3(.55f, .025f, .025f), cyan);
             Screen = new GameObject("Screen focus").transform;
             Screen.SetParent(terminal, false);
-            Screen.localPosition = new Vector3(0, .58f, .091f);
+            Vector2 screenSize = projected ? new Vector2(.85f, .49f) : BuildMonitor(terminal, ship.TerminalMonitorPrefab);
+            if (projected)
+                foreach (var seat in ship.seats)
+                    if (seat != null && Mathf.Abs(seat.position.x) < .1f && (seat.position.z < 0 ? 0 : 1) == team)
+                        PositionAtCabin(seat);
             if (EventSystem.current == null)
             {
                 var events = new GameObject("Terminal input", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -71,16 +69,17 @@ namespace ImHuman.Presentation
             var obj = new GameObject("World screen", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             obj.transform.SetParent(Screen, false);
             obj.transform.localRotation = Quaternion.Euler(0, 180, 0);
-            obj.transform.localScale = Vector3.one * .0011f;
+            obj.transform.localScale = new Vector3(screenSize.x / 900, screenSize.y / 560, .0011f);
             var canvasRect = obj.GetComponent<RectTransform>();
             canvasRect.sizeDelta = new Vector2(900, 560);
             interaction = obj.AddComponent<CanvasGroup>();
             var screenBackground = obj.AddComponent<Image>();
             CrewUiTheme.Image(screenBackground, "panel");
+            if (projected) screenBackground.color = new Color(.8f, .96f, 1f, .9f);
             screenBackground.raycastTarget = false;
             Canvas canvas = obj.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
-            canvas.worldCamera = camera;
+            canvas.worldCamera = ship.previewCamera;
             Label("Brand", canvasRect, new Rect(30, 14, 700, 48), team == 0 ? ImHuman.Localization.UiLocale.T("ECHIPA ALBASTRĂ") : ImHuman.Localization.UiLocale.T("ECHIPA ROȘIE"), 32);
             status = Label("Status", canvasRect, new Rect(30, 70, 550, 32), "", 23);
             phaseTimerLabel = Label("Phase countdown", canvasRect, new Rect(580, 70, 290, 32), "", 21);
@@ -133,6 +132,45 @@ namespace ImHuman.Presentation
             ballot.Build(canvasRect, font);
             ballot.Changed += () => { first.interactable = ballot.Complete; firstCaption.text = ballot.Progress; };
             Idle();
+        }
+
+        internal void PositionAtCabin(Transform seat)
+        {
+            if (!projected || seat == null) return;
+            bool arcade = seat.TryGetComponent(out SpaceBuddySeatPreview buddy) && buddy.ArcadePose;
+            Vector3 offset = arcade ? new Vector3(0, 1.70f, 1.40f) : new Vector3(0, 1.62f, .9f);
+            Screen.parent.SetPositionAndRotation(seat.TransformPoint(offset),
+                Quaternion.LookRotation(-seat.forward, Vector3.up));
+        }
+
+        private Vector2 BuildMonitor(Transform terminal, GameObject prefab)
+        {
+            if (prefab != null)
+            {
+                monitorHousing = Instantiate(prefab, terminal, false);
+                monitorHousing.name = "Colony terminal monitor";
+                monitorHousing.transform.localScale = new Vector3(3.12f, 2.45f, .95f);
+                foreach (var collider in monitorHousing.GetComponentsInChildren<Collider>())
+                    collider.enabled = false;
+
+                // CR_Monitor_Small_2 glass is recessed within the front bezel.
+                Screen.localPosition = new Vector3(0, .537f, .229f);
+                return new Vector2(.88f, .465f);
+            }
+
+            monitorHousing = new GameObject("Monitor housing");
+            monitorHousing.transform.SetParent(terminal, false);
+            Transform housing = monitorHousing.transform;
+            Material hull = Mat(new Color(0.13f, 0.21f, 0.28f));
+            Material dark = Mat(new Color(0.012f, 0.04f, 0.065f));
+            Material cyan = Mat(CrewUiTheme.Accent, true);
+            Part("Foot", housing, new Vector3(0, .04f, -.02f), new Vector3(.65f, .08f, .4f), hull);
+            Part("Stand", housing, new Vector3(0, .2f, -.05f), new Vector3(.12f, .34f, .12f), hull);
+            Part("Monitor body", housing, new Vector3(0, .56f, 0), new Vector3(1.17f, .82f, .12f), hull);
+            Part("Screen glass", housing, new Vector3(0, .58f, .071f), new Vector3(1.04f, .65f, .025f), dark);
+            Part("Status light", terminal, new Vector3(0, .22f, .08f), new Vector3(.55f, .025f, .025f), cyan);
+            Screen.localPosition = new Vector3(0, .58f, .091f);
+            return new Vector2(.99f, .616f);
         }
 
         private void BuildScroll(RectTransform rect)
@@ -282,8 +320,8 @@ namespace ImHuman.Presentation
 
         public void SetMonitorVisible(bool visible)
         {
-            monitorBody.SetActive(visible);
-            screenGlass.SetActive(visible);
+            if (projected) Screen.gameObject.SetActive(visible);
+            else monitorHousing.SetActive(visible);
             SetPresentationOpacity(visible ? 1 : 0);
         }
 

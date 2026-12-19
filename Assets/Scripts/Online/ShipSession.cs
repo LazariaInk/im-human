@@ -31,6 +31,8 @@ namespace ImHuman.Online
         internal double CountdownEnd { get; private set; }
         internal ShipPhaseClock PhaseClock { get; } = new();
         internal bool CanSubmitText => PhaseClock.CanSubmit(now);
+        private string sceneConfirmation, sceneError;
+        internal string SceneError => Room?.phase == "LOADING" && sceneConfirmation == SceneKey() ? sceneError : null;
         private string phaseNotice;
         private double noticeUntil;
         internal string PhaseNotice => now < noticeUntil ? ImHuman.Localization.UiLocale.T(phaseNotice) : null;
@@ -119,6 +121,7 @@ namespace ImHuman.Online
                     Reconnect("Sesiune expirata. Reautentificare...");
                 }
                 else if (command == "AUTH_DEV" || command == "RESUME" || command == "SET_PROFILE") { Dispose(); Status = code; }
+                else if (command == "SCENE_LOADED") { sceneError = code; Sync(); }
                 else if (command == "JOIN_ROOM") { roomId = null; Room = null; }
                 else if (code is "PHASE_EXPIRED" or "INVALID_PHASE")
                 {
@@ -247,6 +250,8 @@ namespace ImHuman.Online
         private void Reconnect(string status)
         {
             Ready = false;
+            // The server forgets a loading confirmation when the connection drops.
+            RetryScene();
             VoiceReady = false;
             ChatError = null;
             pendingId = pendingType = null;
@@ -273,6 +278,23 @@ namespace ImHuman.Online
         {
             if (roomId != null) Send("SYNC", new RoomPayload { roomId = roomId });
         }
+
+        private string SceneKey() => Room?.match == null ? null : Room.matchId + "/" + Room.match.sceneId;
+
+        // Call only after the scene is loaded and initialized. Sends once per match and connection.
+        internal void ConfirmScene()
+        {
+            if (!Ready || Busy || Room?.phase != "LOADING" || Room.match?.loading == null || Room.match.loading.ownReady ||
+                sceneConfirmation == SceneKey()) return;
+            sceneConfirmation = SceneKey();
+            Send("SCENE_LOADED", new ScenePayload { roomId = roomId, matchId = Room.matchId, sceneId = Room.match.sceneId });
+        }
+
+#if UNITY_EDITOR
+        internal void DropForTest() => Reconnect("Test");
+#endif
+
+        internal void RetryScene() => sceneConfirmation = sceneError = null;
 
         internal void TurnCommand(string command, string value = null)
         {
@@ -326,6 +348,7 @@ namespace ImHuman.Online
         [Serializable] private struct TokenPayload { public string token; }
         [Serializable] private struct LanguagePayload { public string language; }
         [Serializable] private struct RoomPayload { public string roomId; }
+        [Serializable] private struct ScenePayload { public string roomId, matchId, sceneId; }
         [Serializable] private struct TurnPayload { public string roomId, matchId, turnId; }
         [Serializable] private struct TextPayload { public string roomId, matchId, turnId, text; }
         [Serializable] private struct BallotPayload { public string roomId, matchId, turnId; public VoteChoice[] votes; }

@@ -33,6 +33,7 @@ namespace ImHuman.Presentation
             cameraRig = GetComponent<ShipPreviewController>();
             audio = GetComponent<ShipAudioDirector>();
             reveal = gameObject.AddComponent<CrewGroupReveal>();
+            reveal.useFaceKit = true;   // same as online: reveal emotions on the original face kit
             responseHolograms = gameObject.AddComponent<CrewResponseHolograms>();
             responseHolograms.Confirmed += votes => Vote(Asking, votes);
             cameraRig.IsTurnDemoActive = true;
@@ -40,7 +41,7 @@ namespace ImHuman.Presentation
             {
                 int team = i;
                 terminals[i] = gameObject.AddComponent<CrewTerminalView>();
-                terminals[i].Build(cameraRig.previewCamera, i, true, audio);
+                terminals[i].Build(cameraRig, i, true, audio);
                 terminals[i].SubmitRequested += () => Submit(team);
                 terminals[i].BallotRequested += ballot => Vote(team, ballot);
             }
@@ -106,6 +107,8 @@ namespace ImHuman.Presentation
             match.questionerId = people.First(p => p.team == team).participantId;
             match.respondents = people.Where(p => p.team != team).Select(p =>
                 new RespondentAnswer { respondentId = p.participantId, voteEligible = true }).ToArray();
+            terminals[Asking].PositionAtCabin(seats[match.questionerId]);
+            terminals[Responding].PositionAtCabin(seats[match.respondents[0].respondentId]);
             phase = "QUESTION";
             submitted = false;
             foreach (var terminal in terminals) terminal.Waiting(ImHuman.Localization.UiLocale.T("O întrebare pentru toți cei trei adversari."));
@@ -238,6 +241,7 @@ namespace ImHuman.Presentation
                     showingExample ? ImHuman.Localization.UiLocale.T("Înapoi la demo") : ImHuman.Localization.UiLocale.T("Revanșă"));
                 return;
             }
+            if (!transitioning && (phase is "QUESTION" or "ANSWER")) return;
             if (phase == "VOTE" || phase == "ANSWER")
                 foreach (var respondent in match.respondents)
                     hologram.Seat(cameraRig.previewCamera, seats[respondent.respondentId],

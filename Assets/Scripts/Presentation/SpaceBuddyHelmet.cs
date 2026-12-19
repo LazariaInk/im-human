@@ -20,6 +20,9 @@ namespace ImHuman.Presentation
         private AiHelmetMonitor monitor;
         public void SetAiOutcome(bool identified) { monitor?.SetExpression(!identified, identified); }
 
+        /// <summary>The Cute Mini or Sunbox portrait created by ApplyAppearance, if any.</summary>
+        internal GameObject CustomPortrait => customPortrait;
+
         public bool ApplyAppearance(AvatarAppearance appearance)
         {
             if (!IsReady) return false;

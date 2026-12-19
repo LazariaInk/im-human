@@ -16,6 +16,7 @@ namespace ImHuman.Presentation
         private CrewActivity activity, returnActivity;
         private float nextAmbient = 18;
         internal bool StandingPreview { private get; set; }
+        internal bool Reclining { private get; set; }
         public CrewActivity Activity => activity;
         public Transform Attention { get; set; }
         public void SetSeat(Transform value) { seat = value; }
@@ -46,6 +47,14 @@ namespace ImHuman.Presentation
             if (StandingPreview)
             {
                 PoseWardrobeIdle();
+                return;
+            }
+            if (Reclining)
+            {
+                float slowBreath = Mathf.Sin(time * 1.38f + phase);
+                chest.localRotation = chestRest * Quaternion.Euler(.6f * slowBreath, 0, 0);
+                head.localRotation = headRest;
+                maintainHands?.Invoke();
                 return;
             }
             if (time >= nextAmbient && activity == CrewActivity.Idle && emoteRemaining <= 0)

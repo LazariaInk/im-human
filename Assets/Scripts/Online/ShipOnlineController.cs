@@ -20,7 +20,10 @@ namespace ImHuman.Online
         private ShipAudioDirector shipAudio;
         private CrewTurnMarker turnMarker;
         private ShipMenuDance menuDance;
-        private ShipSession session;
+        // Shared so the connection outlives this scene; see ShipSceneSync.
+        private static ShipSession session { get => ShipSceneSync.Session; set => ShipSceneSync.Session = value; }
+        private static string playtestCredential { get => ShipSceneSync.Credential; set => ShipSceneSync.Credential = value; }
+        private ShipSceneSync scenes;
         private ShipCommunication communication;
         private WirePayload displayed;
         private Coroutine cameraMove;
@@ -32,7 +35,6 @@ namespace ImHuman.Online
         private bool reshuffling;
         private string confirmedVoteTurn;
         private string displayName = "Unity", address = DefaultServerAddress, connectionError;
-        private string playtestCredential = "";
         private readonly ShipFrontMenu menu = new();
         private readonly MatchHologram hologram = new();
         private int language;
@@ -67,6 +69,7 @@ namespace ImHuman.Online
         private void Awake()
         {
             ship = GetComponent<ShipPreviewController>();
+            scenes = new ShipSceneSync(ship);
             communication = new ShipCommunication(transform);
             shipAudio = GetComponent<ShipAudioDirector>();
             menu.ClickAudio = shipAudio;
@@ -118,6 +121,20 @@ namespace ImHuman.Online
             connectionError = null;
             SaveSettings();
             nextSearch = Time.realtimeSinceStartupAsDouble + 4;
+            string nickname = displayName.Trim();
+            string credential = string.IsNullOrWhiteSpace(playtestCredential) ? nickname : playtestCredential.Trim();
+            var profile = new ShipProfile
+            {
+                nickname = nickname,
+                appearance = WireAppearance.FromLocal(AvatarAppearance.Load())
+            };
+            session = new ShipSession(uri, credential, Languages[language], profile);
+            BindSession();
+        }
+
+        // Also used by the controller of a newly loaded scene to take over the open connection.
+        private void BindSession()
+        {
             ship.OnlineMode = true;
             for (int i = 0; i < terminals.Length; i++)
             {
@@ -130,19 +147,11 @@ namespace ImHuman.Online
                 int index = i;
                 var terminal = gameObject.AddComponent<CrewTerminalView>();
                 terminals[i] = terminal;
-                terminal.Build(ship.previewCamera, i, true, shipAudio);
+                terminal.Build(ship, i, true, shipAudio);
                 terminal.Waiting(ImHuman.Localization.UiLocale.T("Conectare la server..."));
                 terminal.SubmitRequested += () => Submit(index);
                 terminal.BallotRequested += votes => Vote(index, votes);
             }
-            string nickname = displayName.Trim();
-            string credential = string.IsNullOrWhiteSpace(playtestCredential) ? nickname : playtestCredential.Trim();
-            var profile = new ShipProfile
-            {
-                nickname = nickname,
-                appearance = WireAppearance.FromLocal(AvatarAppearance.Load())
-            };
-            session = new ShipSession(uri, credential, Languages[language], profile);
             communication.Bind(session);
         }
 
@@ -157,6 +166,12 @@ namespace ImHuman.Online
             if (menuCanvas != null)
             {
                 menuCanvas.Requested += CanvasCommand;
+                menuCanvas.RoomSelected += index =>
+                {
+                    if (session == null || index >= session.Servers.Length) return;
+                    selectedRoomId = session.Servers[index].roomId;
+                    shipAudio?.MenuClick();
+                };
                 menuCanvas.VolumesChanged += (music, ambient, effects) => shipAudio?.SetVolumes(music, ambient, effects);
                 if (UnityEngine.EventSystems.EventSystem.current == null)
                 {
@@ -166,7 +181,8 @@ namespace ImHuman.Online
             }
             menuDance = gameObject.AddComponent<ShipMenuDance>();
             menuDance.CenteredMenu = menuCanvas != null && menuCanvas.homeLayoutVersion >= 2;
-            menuDance.Show(ship);
+            if (session != null) BindSession();
+            if (session?.Room == null) menuDance.Show(ship);
         }
 
         private void LateUpdate()
@@ -183,16 +199,17 @@ namespace ImHuman.Online
                         (primaryAction is "ASK_QUESTION" or "SUBMIT_ANSWER"));
             }
             if (menuCanvas == null) return;
-            bool visible = !offline && session?.Room == null && wardrobe == null;
+            bool visible = !offline && session?.Room == null && wardrobe == null && scenes.AtMenu;
             if (visible && menuCanvas.background != null) menuDance?.CanvasFeed(menuCanvas.background);
             if (visible && menuCanvas.profilePortrait != null && menuDance != null)
             {
                 menuCanvas.profilePortrait.texture = menuDance.ProfilePortrait;
                 menuCanvas.profilePortrait.uvRect = new Rect(0, 0, 1, 1);
             }
-            var candidate = session?.Ready == true ? session.Servers.FirstOrDefault(entry => entry.joinable) : null;
-            if (visible && candidate?.roomId != announcedRoomId)
-            { announcedRoomId = candidate?.roomId; if (candidate != null) shipAudio?.MatchFound(); }
+            var rooms = session?.Ready == true ? session.Servers : Array.Empty<RoomListing>();
+            var candidate = SelectedRoom();
+            if (visible && (candidate != null) != roomAnnounced)
+            { roomAnnounced = candidate != null; if (roomAnnounced) shipAudio?.MatchFound(); }
             if (settingsOpen)
             {
                 // Keep edits in memory as with the previous settings UI; only Save persists them.
@@ -203,10 +220,12 @@ namespace ImHuman.Online
                 }
             }
             menuCanvas.Present(visible, displayName.Trim(), session != null, session != null && !session.JoiningRoom,
-                session != null ? SearchStatus() : connectionError, settingsOpen, candidate != null,
-                candidate == null ? "" : candidate.name + " · " + candidate.roomId + "\n" + candidate.players + " / " + candidate.maxPlayers + ImHuman.Localization.UiLocale.T(" conectați\n") + session.Status,
-                session != null && !session.Busy && !session.JoiningRoom, session != null && !session.JoiningRoom,
+                session != null ? SearchStatus() : connectionError, settingsOpen, rooms.Length > 0, "",
+                candidate != null && !session.Busy && !session.JoiningRoom, session != null && !session.JoiningRoom,
                 address, playtestCredential, language, shipAudio?.MusicVolume ?? 0, shipAudio?.AmbientVolume ?? 0, shipAudio?.EffectsVolume ?? 0);
+            if (visible && !settingsOpen && rooms.Length > 0)
+                menuCanvas.PresentRooms(rooms.Select(RoomLabel).ToArray(), Array.IndexOf(rooms, candidate),
+                    index => rooms[index].joinable && !session.JoiningRoom);
             if (visible && UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             { if (settingsOpen) settingsOpen = false; else if (menuCanvas.CloseFriendsIfOpen()) { } else if (session != null && !session.JoiningRoom) ReturnToMenu(); }
         }
@@ -224,7 +243,7 @@ namespace ImHuman.Online
                 case ShipMenuCanvasView.Command.Offline:
                     offline = true; menuDance?.Hide(); if (shipAudio != null) shipAudio.ShowQuickControls = true; ship.StartOfflineDemo(); break;
                 case ShipMenuCanvasView.Command.Accept:
-                    var candidate = session?.Servers.FirstOrDefault(entry => entry.joinable);
+                    var candidate = SelectedRoom();
                     if (candidate != null && !session.Busy && !session.JoiningRoom) session.Join(candidate.roomId);
                     break;
                 case ShipMenuCanvasView.Command.Decline: ReturnToMenu(); break;
@@ -239,9 +258,10 @@ namespace ImHuman.Online
 
         private void Update()
         {
-            if (session == null) return;
             double now = Time.realtimeSinceStartupAsDouble;
-            session.Tick(now);
+            session?.Tick(now);
+            bool sceneReady = scenes.Prepare(session?.Room);
+            if (session == null) return;
             if (leavingLobby && !session.Busy && session.Ready)
             {
                 leavingLobby = false;
@@ -258,12 +278,21 @@ namespace ImHuman.Online
             }
             if (shipAudio != null)
                 shipAudio.ShowQuickControls = session.Room?.match != null && !string.IsNullOrEmpty(session.Room.matchId);
+            if (!sceneReady)
+            {
+                // Keep only the newest snapshot; the right scene presents it once it is ready.
+                communication.StopCapture();
+                return;
+            }
             if (!reshuffling && session.Room != displayed)
             {
                 if (session.Room != null && displayed == null) menuDance?.Hide();
                 else if (session.Room == null) menuDance?.Show(ship);
                 Present(session.Room);
             }
+            // Confirm only what is on screen: seats mapped, terminals placed and characters built.
+            if (!reshuffling && session.Room?.phase == "LOADING" && renderedPhase == "LOADING" &&
+                mappedMatch == session.Room.matchId && scenes.CrewReady(now)) session.ConfirmScene();
             bool terminalTyping = primaryTeam >= 0 && terminals[primaryTeam].IsTyping;
             communication.Tick(terminalTyping);
             ship.SetSeatedLookBlocked(terminalTyping || communication.IsTyping);
@@ -356,6 +385,12 @@ namespace ImHuman.Online
                     answer = room.phase == "ANSWER" ? null : translation?.Answer(response.respondentId, response.answer) ?? response.answer }).ToArray();
             string[] names = responses.Select(response => SeatName(match, response.respondentId)).ToArray();
             bool keepEditor = !newPhase && previousAction == primaryAction;
+            Transform ownSeat = null;
+            if (!string.IsNullOrEmpty(match.selfId)) seatsByActor.TryGetValue(match.selfId, out ownSeat);
+            if (ship.CabinHolograms && ownTeam >= 0 && ownSeat != null)
+                terminals[ownTeam].PositionAtCabin(ownSeat);
+            // At the terminal the own astronaut would sit between the camera and the screen.
+            LocalSeatVisibility.Apply(ownSeat, room.phase is "QUESTION" or "ANSWER" or "VOTE");
 
             for (int i = 0; i < terminals.Length; i++)
             {
@@ -369,6 +404,9 @@ namespace ImHuman.Online
                 if (i != ownTeam) { terminal.Waiting(ImHuman.Localization.UiLocale.T("Terminalul echipei adverse.")); continue; }
                 switch (room.phase)
                 {
+                    case "LOADING":
+                        terminal.Waiting(ImHuman.Localization.UiLocale.T("Așteptăm ceilalți jucători…"));
+                        break;
                     case "QUESTION":
                         if (primaryAction == "ASK_QUESTION")
                         {
@@ -425,6 +463,7 @@ namespace ImHuman.Online
             foreach (var terminal in terminals) terminal?.LockInput();
             yield return ship.Reshuffle(() =>
             {
+                LocalSeatVisibility.Apply(null, false);
                 seatsByActor.Clear();
                 renderedTurn = renderedPhase = null;
                 Present(session?.Room);
@@ -498,7 +537,18 @@ namespace ImHuman.Online
             }
         }
 
-        private string announcedRoomId;
+        private bool roomAnnounced;
+        private string selectedRoomId;
+        private Vector2 roomScroll;
+
+        // The room the player picked, or the first one that can be joined.
+        private static RoomListing Joinable(string roomId) => session?.Ready != true ? null :
+            session.Servers.FirstOrDefault(entry => entry.joinable && (roomId == null || entry.roomId == roomId));
+        private RoomListing SelectedRoom() => (selectedRoomId == null ? null : Joinable(selectedRoomId)) ?? Joinable(null);
+
+        private static string RoomLabel(RoomListing room) => room.name + "  ·  " + room.players + " / " + room.maxPlayers + "  ·  " +
+            (room.joinable ? ImHuman.Localization.UiLocale.T("Disponibilă") :
+             room.phase is "LOBBY" or "COUNTDOWN" ? ImHuman.Localization.UiLocale.T("Plină") : ImHuman.Localization.UiLocale.T("În meci"));
 
         private IEnumerator Reveal(ShipMatch match)
         {
@@ -530,6 +580,7 @@ namespace ImHuman.Online
             verdictVisible = scoreVisible = false;
             RestoreMonitors();
             groupReveal.Close();
+            LocalSeatVisibility.Apply(null, false);
             responseHolograms.Clear();
             confirmedVoteTurn = null;
             reveals.Clear();
@@ -599,7 +650,7 @@ namespace ImHuman.Online
             shipAudio?.SetMatchMusic(false);
             if (shipAudio != null) shipAudio.ShowQuickControls = false;
             communication.Bind(null);
-            menuDance?.Show(ship);
+            if (scenes.AtMenu) menuDance?.Show(ship);
         }
 
         private static void ExitGame()
@@ -616,6 +667,13 @@ namespace ImHuman.Online
             using var theme = CrewUiTheme.Use();
             if (offline) return;
             var room = session?.Room;
+            bool inMatch = !string.IsNullOrEmpty(room?.matchId) && room.match != null;
+            if (scenes.Loading || inMatch && (scenes.Error != null || room.phase == "LOADING"))
+            {
+                DrawSceneLoading(inMatch ? room : null);
+                return;
+            }
+            if (room == null && !scenes.AtMenu) return;
             if (room == null)
             {
                 DrawMainMenu();
@@ -654,6 +712,48 @@ namespace ImHuman.Online
                     () => session.TurnCommand("DEV_RESET_ROOM"));
         }
 
+        private void DrawSceneLoading(WirePayload room)
+        {
+            var previous = GUI.color;
+            GUI.color = new Color(.012f, .027f, .045f, 1);
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.color = previous;
+            menu.Begin(ImHuman.Localization.UiLocale.T(room == null ? "Revenim la bord" : "Pregătim locația"),
+                ImHuman.Localization.UiLocale.T("ÎMBARCARE"), centered: true);
+            var progress = room?.phase == "LOADING" ? room.match.loading : null;
+            string error = scenes.Error ?? session?.SceneError;
+            bool unsupported = room != null && room.match.mode != "THREE_RESPONDENTS";
+            if (error != null)
+                menu.Label(ImHuman.Localization.UiLocale.Error(error) + (string.IsNullOrEmpty(room?.match.sceneId) ? "" : " (" + room.match.sceneId + ")"));
+            else if (unsupported) menu.Label(connectionError);
+            else if (session != null && !session.Ready) menu.Label(ImHuman.Localization.UiLocale.Error(session.Status));
+            else menu.Label(scenes.Loading ? ImHuman.Localization.UiLocale.F("Încărcăm locația… {0}%", Mathf.RoundToInt(scenes.Progress * 100)) :
+                progress?.ownReady == true ? ImHuman.Localization.UiLocale.T("Așteptăm ceilalți jucători…") :
+                ImHuman.Localization.UiLocale.T("Echipajul își ocupă locurile…"));
+            if (progress != null && progress.totalPlayers > 0)
+            {
+                GUILayout.Space(8);
+                menu.Label(ImHuman.Localization.UiLocale.F("{0} / {1} jucători pregătiți", progress.readyPlayers, progress.totalPlayers));
+                CrewUiTheme.Progress(GUILayoutUtility.GetRect(10, 10, GUILayout.ExpandWidth(true)),
+                    (float)progress.readyPlayers / progress.totalPlayers);
+            }
+            GUILayout.Space(14);
+            if (!scenes.Loading)
+            {
+                if (error != null && menu.Button(ImHuman.Localization.UiLocale.T("Încearcă din nou"), true))
+                {
+                    scenes.Retry();
+                    session?.RetryScene();
+                }
+                if (menu.Button(ImHuman.Localization.UiLocale.T("Părăsește meciul")))
+                {
+                    if (session?.Ready == true && !session.Busy) { leavingLobby = true; session.Leave(); }
+                    else ReturnToMenu();
+                }
+            }
+            menu.End();
+        }
+
         private void DrawMainMenu()
         {
             if (wardrobe != null)
@@ -664,11 +764,11 @@ namespace ImHuman.Online
             if (menuCanvas != null) return;
             menuDance?.DrawFeed();
             bool searching = session != null;
-            var candidate = session?.Ready == true ? session.Servers.FirstOrDefault(entry => entry.joinable) : null;
-            if (candidate?.roomId != announcedRoomId)
+            var candidate = SelectedRoom();
+            if ((candidate != null) != roomAnnounced)
             {
-                announcedRoomId = candidate?.roomId;
-                if (candidate != null) shipAudio?.MatchFound();
+                roomAnnounced = candidate != null;
+                if (roomAnnounced) shipAudio?.MatchFound();
             }
             bool popup = candidate != null || settingsOpen;
             bool canCancel = searching && !session.JoiningRoom;
@@ -700,6 +800,12 @@ namespace ImHuman.Online
 
             if (settingsOpen) DrawSettings();
             else if (candidate != null) DrawMatchFound(candidate);
+        }
+
+        private int FaceChoice(string label, int value, ImHuman.Presentation.Faces.CuteFaceChoices.Options options)
+        {
+            if (options.values.Length <= 1) return 0;
+            return options.values[menu.Choice(ImHuman.Localization.UiLocale.T(label), options.IndexOf(value), options.labels)];
         }
 
         private void OpenCharacter()
@@ -743,6 +849,12 @@ namespace ImHuman.Online
             appearanceDraft.head = menu.Choice(ImHuman.Localization.UiLocale.T("Față"), appearanceDraft.head, HeadLabels);
             NormalizeMiniHair();
             appearanceDraft.miniSkin = menu.Choice(ImHuman.Localization.UiLocale.T("Piele"), appearanceDraft.miniSkin, MiniSkinLabels);
+            bool femaleFace = appearanceDraft.head == 1;
+            appearanceDraft.miniEyes = FaceChoice("Ochi", appearanceDraft.miniEyes, ImHuman.Presentation.Faces.CuteFaceChoices.Eyes());
+            appearanceDraft.miniIris = FaceChoice("Culoare ochi", appearanceDraft.miniIris, ImHuman.Presentation.Faces.CuteFaceChoices.Iris());
+            appearanceDraft.miniBrows = FaceChoice("Sprâncene", appearanceDraft.miniBrows, ImHuman.Presentation.Faces.CuteFaceChoices.Brows(femaleFace));
+            if (femaleFace) appearanceDraft.miniLips = FaceChoice("Buze", appearanceDraft.miniLips, ImHuman.Presentation.Faces.CuteFaceChoices.Lips(true));
+            else appearanceDraft.miniLips = 0;
 
 
             menu.WardrobeSection(ImHuman.Localization.UiLocale.T("PĂR"));
@@ -850,8 +962,14 @@ namespace ImHuman.Online
         private void DrawMatchFound(RoomListing candidate)
         {
             menu.Begin(ImHuman.Localization.UiLocale.T("Echipaj găsit"), ImHuman.Localization.UiLocale.T("PREGĂTIT DE ÎMBARCARE?"), centered: true);
-            menu.Label(candidate.name + ImHuman.Localization.UiLocale.T("  ·  Camera ") + candidate.roomId);
-            menu.Label(candidate.players + " / " + candidate.maxPlayers + ImHuman.Localization.UiLocale.T(" conectați"));
+            roomScroll = GUILayout.BeginScrollView(roomScroll, GUILayout.Height(190));
+            foreach (var entry in session.Servers)
+            {
+                GUI.enabled = entry.joinable && !session.JoiningRoom;
+                if (menu.PanelButton(RoomLabel(entry), entry == candidate, GUILayout.Height(36))) selectedRoomId = entry.roomId;
+            }
+            GUI.enabled = true;
+            GUILayout.EndScrollView();
             if (session.JoiningRoom) menu.Label("Se intră în lobby…");
             else if (session.Status != "Conectat") menu.Label(session.Status);
             GUI.enabled = !session.Busy && !session.JoiningRoom;
@@ -967,7 +1085,11 @@ namespace ImHuman.Online
         {
             wardrobe?.Dispose();
             communication?.Dispose();
-            session?.Dispose();
+            if (scenes?.Loading != true)
+            {
+                session?.Dispose();
+                session = null;
+            }
             menu.Release();
             hologram.Release();
         }

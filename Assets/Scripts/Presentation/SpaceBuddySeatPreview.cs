@@ -14,11 +14,15 @@ namespace ImHuman.Presentation
         public SpaceBuddySeatedIdle Idle { get; private set; }
         public SpaceBuddyHelmet Helmet { get; private set; }
         public bool BlueTeam => transform.position.z < 0;
+        [SerializeField] private bool reclining;
+        [SerializeField] private bool arcadePose;
+        internal bool ArcadePose => arcadePose;
         internal bool StandingPreview { private get; set; }
         private GameObject model;
         private readonly List<GameObject> originals = new List<GameObject>();
         private readonly List<Material> ownedMaterials = new List<Material>();
         private ArmPose[] arms;
+        private ArmPose supportingArm;
         private sealed class ArmPose
         {
             public Transform upper, lower, hand;
@@ -51,6 +55,7 @@ namespace ImHuman.Presentation
                 Idle.Configure(Bone("Spine1"), Bone("Neck"), Head, MaintainHands, Guid.NewGuid().GetHashCode());
                 Idle.SetSeat(transform);
                 Idle.StandingPreview = StandingPreview;
+                Idle.Reclining = reclining;
                 model.AddComponent<CrewEmoteView>().Configure(Head, Idle);
                 Helmet = model.AddComponent<SpaceBuddyHelmet>();
                 Helmet.Configure(Head, Bone("VisorHinge"), transform, Idle);
@@ -153,14 +158,21 @@ namespace ImHuman.Presentation
             Aim(Bone("Spine"), Bone("Spine1"), transform.up);
             Aim(Bone("Spine1"), Bone("Spine2"), transform.up);
             Aim(Bone("Neck"), Head, transform.up);
-            model.transform.position += transform.TransformPoint(new Vector3(0, .70f, -.06f)) - hips.position;
+            if (arcadePose)
+            {
+                Transform spine = Bone("Spine");
+                spine.rotation = Quaternion.AngleAxis(12, transform.right) * spine.rotation;
+                Head.rotation = Quaternion.AngleAxis(8, transform.right) * Head.rotation;
+            }
+            Vector3 hipOffset = reclining ? new Vector3(0, .29f, -.04f) : new Vector3(0, .70f, -.06f);
+            model.transform.position += transform.TransformPoint(hipOffset) - hips.position;
             var armList = new List<ArmPose>();
             foreach (string side in new[] { "Left", "Right" })
             {
                 Transform thigh = Bone(side + "UpLeg"), calf = Bone(side + "Leg"), foot = Bone(side + "Foot"), toe = Bone(side + "ToeBase");
-                Aim(thigh, calf, transform.forward - transform.up * .18f);
-                Aim(calf, foot, -transform.up);
-                Aim(foot, toe, transform.forward);
+                Aim(thigh, calf, reclining ? -transform.up + transform.forward * .35f : transform.forward - transform.up * .18f);
+                Aim(calf, foot, reclining ? -transform.up - transform.forward * .25f : -transform.up);
+                Aim(foot, toe, reclining ? -transform.up + transform.forward * .5f : transform.forward);
                 var arm = new ArmPose
                 {
                     upper = Bone(side + "Arm"), lower = Bone(side + "ForeArm"), hand = Bone(side + "Hand"),
@@ -174,6 +186,19 @@ namespace ImHuman.Presentation
                 armList.Add(arm);
             }
             arms = armList.ToArray();
+            if (reclining)
+            {
+                const float pitchAngle = -84;
+                float rollAngle = BlueTeam ? -56 : 56;
+                Quaternion pitch = Quaternion.AngleAxis(pitchAngle, transform.right);
+                Quaternion roll = Quaternion.AngleAxis(rollAngle, transform.forward);
+                model.transform.RotateAround(hips.position, transform.right, pitchAngle);
+                model.transform.RotateAround(hips.position, transform.forward, rollAngle);
+                supportingArm = arms.OrderBy(arm => arm.upper.position.y).First();
+                Transform face = Bone("EyeL");
+                Vector3 look = roll * pitch * transform.forward + transform.forward * .42f;
+                Aim(Head, face, look);
+            }
             MaintainHands();
         }
 
@@ -207,6 +232,24 @@ namespace ImHuman.Presentation
                 Vector3 gesture = Idle != null ? Idle.HandOffset(arm.side) : Vector3.zero;
                 Vector3 target = transform.TransformPoint(new Vector3(arm.side * .43f, .84f, .30f) + gesture);
                 Vector3 hint = transform.TransformPoint(new Vector3(arm.side * .68f, .99f, -.14f));
+                if (arcadePose)
+                {
+                    target = transform.TransformPoint(new Vector3(arm.side * .31f, .86f, .46f) + gesture);
+                    hint = transform.TransformPoint(new Vector3(arm.side * .54f, .91f, .05f));
+                }
+                if (reclining)
+                {
+                    if (arm == supportingArm)
+                    {
+                        target = Head.position + Vector3.right * .27f - transform.up * .28f + transform.forward * .14f;
+                        hint = transform.TransformPoint(new Vector3(BlueTeam ? .22f : -.22f, .13f, -.30f));
+                    }
+                    else
+                    {
+                        target = transform.TransformPoint(new Vector3(arm.side * .19f, .44f, .36f));
+                        hint = transform.TransformPoint(new Vector3(arm.side * .44f, .46f, .09f));
+                    }
+                }
                 Vector3 direction = (target - shoulder).normalized;
                 float distance = Mathf.Clamp(Vector3.Distance(shoulder, target), Mathf.Abs(a - b) + .0001f, a + b - .0001f);
                 Vector3 pole = Vector3.ProjectOnPlane(hint - shoulder, direction).normalized;

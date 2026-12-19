@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ImHuman.Presentation
@@ -137,6 +138,18 @@ namespace ImHuman.Presentation
             if (imported == null) return;
             imported.RestoreOriginalAppearance();
             imported.ApplyAppearance(appearance);
+        }
+
+        /// <summary>Swaps the Cute Mini stock face for the original face kit. Null for Sunbox or older helmets.</summary>
+        internal Faces.CuteFaceEmotePlayer UseFaceKit(Faces.CuteFaceLook look)
+        {
+            Prepare();
+            var root = imported?.CustomPortrait;
+            if (root == null) return null;
+            var existing = root.GetComponentInChildren<Faces.CuteFaceEmotePlayer>(true);
+            if (existing != null) return existing;
+            var mini = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Cute Mini portrait");
+            return mini == null ? null : Faces.CuteFaceKit.ReplaceMiniFace(mini.gameObject, look)?.GetComponent<Faces.CuteFaceEmotePlayer>();
         }
 
         public IEnumerator Reveal(bool showHumanFace)

@@ -43,7 +43,7 @@ namespace ImHuman.Presentation
             var audio = ship.GetComponent<ShipAudioDirector>();
             if (audio != null) audio.ShowQuickControls = false;
             terminal = gameObject.AddComponent<CrewTerminalView>();
-            terminal.Build(ship.previewCamera, 0, true, audio);
+            terminal.Build(ship, 0, true, audio);
             terminal.BallotRequested += votes => { ballot = votes; Show(3); };
             reveal = gameObject.AddComponent<CrewGroupReveal>();
             responses = gameObject.AddComponent<CrewResponseHolograms>();

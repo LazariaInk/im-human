@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/ShipPreview.unity
+    guid: 0da51c807a0d42946a71def095228822
+  - enabled: 1
+    path: Assets/Scenes/CabinWard.unity
+    guid: 3702ef5773c15944cbe36e019feeca3c
+  - enabled: 1
+    path: Assets/Scenes/CrewQuarters.unity
+    guid: e871090389f790a47b613bb8904a2e42
+  - enabled: 1
+    path: Assets/Scenes/NightArcade.unity
+    guid: 0176ed9e49770664fa1128e3801daf06
+  - enabled: 1
+    path: Assets/Scenes/Laboratory.unity
+    guid: 84b1cea6ede15064f8760024c3c3788e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

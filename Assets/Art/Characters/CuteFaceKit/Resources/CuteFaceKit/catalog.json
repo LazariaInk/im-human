@@ -1,0 +1,2312 @@
+{
+ "version": 1,
+ "note": "Stable ids. Exported from CuteMini_FaceKit.blend (Export to Unity); edit there, not here.",
+ "pivot": {
+  "center": [
+   0.0,
+   0.8740000128746033,
+   -0.06729999929666519
+  ],
+  "radius": 0.315,
+  "space": "Head.fbx mesh space, +Y up, +Z forward"
+ },
+ "eyeShapes": [
+  {
+   "id": "round",
+   "width": 0.064,
+   "height": 0.07,
+   "defaultLid": 0.0
+  },
+  {
+   "id": "oval",
+   "width": 0.056,
+   "height": 0.08,
+   "defaultLid": 0.0
+  },
+  {
+   "id": "sleepy",
+   "width": 0.066,
+   "height": 0.068,
+   "defaultLid": 0.38
+  }
+ ],
+ "irisColors": [
+  {
+   "id": "blue",
+   "color": "#2F7FE0"
+  },
+  {
+   "id": "green",
+   "color": "#2E9E58"
+  },
+  {
+   "id": "brown",
+   "color": "#7A4A26"
+  },
+  {
+   "id": "amber",
+   "color": "#D8901E"
+  },
+  {
+   "id": "gray",
+   "color": "#8A97A6"
+  },
+  {
+   "id": "violet",
+   "color": "#8B55D6"
+  }
+ ],
+ "lashes": [
+  "none",
+  "soft",
+  "bold"
+ ],
+ "browStyles": [
+  "thin",
+  "thick",
+  "arched",
+  "straight",
+  "short",
+  "fluffy",
+  "quirky",
+  "bold"
+ ],
+ "browColors": [
+  {
+   "id": "hair",
+   "color": null
+  },
+  {
+   "id": "black",
+   "color": "#1E1A1C"
+  },
+  {
+   "id": "dark_brown",
+   "color": "#4A2C1C"
+  },
+  {
+   "id": "brown",
+   "color": "#7A4E2C"
+  },
+  {
+   "id": "blond",
+   "color": "#C9963F"
+  },
+  {
+   "id": "ginger",
+   "color": "#B5502A"
+  },
+  {
+   "id": "gray",
+   "color": "#A7AAB0"
+  }
+ ],
+ "lipSizes": [
+  "none",
+  "thin",
+  "medium",
+  "full"
+ ],
+ "lipColors": [
+  {
+   "id": "natural",
+   "color": "#D98A80"
+  },
+  {
+   "id": "rose",
+   "color": "#DB5A6B"
+  },
+  {
+   "id": "red",
+   "color": "#D3313F"
+  },
+  {
+   "id": "berry",
+   "color": "#8E2C55"
+  },
+  {
+   "id": "coral",
+   "color": "#F07A5A"
+  }
+ ],
+ "mouthSizes": [
+  {
+   "id": "small",
+   "scale": 0.86
+  },
+  {
+   "id": "regular",
+   "scale": 1.0
+  },
+  {
+   "id": "comic",
+   "scale": 1.2
+  }
+ ],
+ "emotions": [
+  {
+   "id": "neutral",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.0,
+     "roll": 0.0,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.0,
+     "roll": 0.0,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "line",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "happy",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.08,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.08,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.004,
+     "roll": 5,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.004,
+     "roll": 5,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "grin",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "laugh",
+   "eyes": [
+    {
+     "state": "closed_happy",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "closed_happy",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.007,
+     "roll": 8,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.007,
+     "roll": 8,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "laugh",
+   "effects": [
+    "sparkles"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "surprised",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.1,
+     "pupil": 0.85,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.1,
+     "pupil": 0.85,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.014,
+     "roll": 4,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.014,
+     "roll": 4,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "o_small",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "shocked",
+   "eyes": [
+    {
+     "state": "shock",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.12,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "shock",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.12,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.018,
+     "roll": 10,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.018,
+     "roll": 10,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "o_big",
+   "effects": [
+    "shock_lines",
+    "sweat"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "confused",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.4,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.18,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.4,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.012,
+     "roll": 8,
+     "inward": 0.0
+    },
+    {
+     "raise": -0.002,
+     "roll": -8,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "wavy",
+   "effects": [
+    "sweat"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "suspicious",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.46,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": -0.7,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.4,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": -0.7,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": -0.004,
+     "roll": -12,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.006,
+     "roll": 3,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "flat_down",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "comic_angry",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.24,
+     "lidRoll": -16,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.24,
+     "lidRoll": -16,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": -0.006,
+     "roll": -24,
+     "inward": 0.004
+    },
+    {
+     "raise": -0.006,
+     "roll": -24,
+     "inward": 0.004
+    }
+   ],
+   "mouth": "grit",
+   "effects": [
+    "anger_mark"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "sad",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.22,
+     "lidRoll": 12,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": -0.5
+    },
+    {
+     "state": "open",
+     "lid": 0.22,
+     "lidRoll": 12,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": -0.5
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.006,
+     "roll": 20,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.006,
+     "roll": 20,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "frown",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "crying",
+   "eyes": [
+    {
+     "state": "squeeze",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "squeeze",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.008,
+     "roll": 24,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.008,
+     "roll": 24,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "wail",
+   "effects": [
+    "tears"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "embarrassed",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.16,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.6,
+     "lookY": -0.5
+    },
+    {
+     "state": "open",
+     "lid": 0.16,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.6,
+     "lookY": -0.5
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.006,
+     "roll": 12,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.006,
+     "roll": 12,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "squiggle",
+   "effects": [
+    "blush",
+    "sweat"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "smug",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.36,
+     "lidRoll": -5,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.3,
+     "lidRoll": -5,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.009,
+     "roll": 2,
+     "inward": 0.0
+    },
+    {
+     "raise": -0.002,
+     "roll": -8,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "smirk",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "panicked",
+   "eyes": [
+    {
+     "state": "shock",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.06,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "shock",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.06,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.016,
+     "roll": 18,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.016,
+     "roll": 18,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "panic",
+   "effects": [
+    "sweat",
+    "shock_lines"
+   ],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "disappointed",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.52,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": -0.6
+    },
+    {
+     "state": "open",
+     "lid": 0.52,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": -0.6
+    }
+   ],
+   "brows": [
+    {
+     "raise": -0.002,
+     "roll": 7,
+     "inward": 0.0
+    },
+    {
+     "raise": -0.002,
+     "roll": 7,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "flat_down",
+   "effects": [],
+   "motion": {
+    "mouth": 0.0,
+    "brows": 0.0,
+    "freq": 0.0
+   }
+  },
+  {
+   "id": "relieved",
+   "eyes": [
+    {
+     "state": "closed_happy",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "closed_happy",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.006,
+     "roll": 14,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.006,
+     "roll": 14,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "laugh",
+   "effects": [
+    "blush",
+    "sweat"
+   ],
+   "motion": {
+    "mouth": 0.05,
+    "brows": 0.0012,
+    "freq": 2.6
+   }
+  },
+  {
+   "id": "evil_happy",
+   "eyes": [
+    {
+     "state": "evil",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "evil",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": -0.004,
+     "roll": -20,
+     "inward": 0.003
+    },
+    {
+     "raise": -0.004,
+     "roll": -20,
+     "inward": 0.003
+    }
+   ],
+   "mouth": "evil_grin",
+   "effects": [
+    "shade"
+   ],
+   "motion": {
+    "mouth": 0.045,
+    "brows": 0.0008,
+    "freq": 6.5
+   }
+  },
+  {
+   "id": "busted_angry",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.3,
+     "lidRoll": -18,
+     "scale": 1.0,
+     "pupil": 0.72,
+     "lookX": 0.0,
+     "lookY": 0.0
+    },
+    {
+     "state": "open",
+     "lid": 0.3,
+     "lidRoll": -18,
+     "scale": 1.0,
+     "pupil": 0.72,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": -0.007,
+     "roll": -26,
+     "inward": 0.005
+    },
+    {
+     "raise": -0.007,
+     "roll": -26,
+     "inward": 0.005
+    }
+   ],
+   "mouth": "shout",
+   "effects": [
+    "anger_mark",
+    "burst"
+   ],
+   "motion": {
+    "mouth": 0.035,
+    "brows": 0.0016,
+    "freq": 11
+   }
+  },
+  {
+   "id": "busted_gloom",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.56,
+     "lidRoll": 8,
+     "scale": 1.0,
+     "pupil": 0.85,
+     "lookX": 0.0,
+     "lookY": -0.5
+    },
+    {
+     "state": "open",
+     "lid": 0.56,
+     "lidRoll": 8,
+     "scale": 1.0,
+     "pupil": 0.85,
+     "lookX": 0.0,
+     "lookY": -0.5
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.004,
+     "roll": 18,
+     "inward": 0.0
+    },
+    {
+     "raise": 0.004,
+     "roll": 18,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "dismay",
+   "effects": [
+    "gloom"
+   ],
+   "motion": {
+    "mouth": 0.03,
+    "brows": 0.0012,
+    "freq": 1.6
+   }
+  },
+  {
+   "id": "wink",
+   "eyes": [
+    {
+     "state": "open",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.04,
+     "pupil": 1.0,
+     "lookX": 0.25,
+     "lookY": 0.0
+    },
+    {
+     "state": "wink",
+     "lid": 0.0,
+     "lidRoll": 0.0,
+     "scale": 1.0,
+     "pupil": 1.0,
+     "lookX": 0.0,
+     "lookY": 0.0
+    }
+   ],
+   "brows": [
+    {
+     "raise": 0.008,
+     "roll": 4,
+     "inward": 0.0
+    },
+    {
+     "raise": -0.002,
+     "roll": -4,
+     "inward": 0.0
+    }
+   ],
+   "mouth": "cheeky",
+   "effects": [
+    "wink_star"
+   ],
+   "motion": {
+    "mouth": 0.03,
+    "brows": 0,
+    "freq": 3
+   }
+  }
+ ],
+ "effects": [
+  "sweat",
+  "anger_mark",
+  "shock_lines",
+  "tears",
+  "blush",
+  "sparkles",
+  "shade",
+  "burst",
+  "gloom",
+  "wink_star"
+ ],
+ "presets": [
+  {
+   "id": "sample_male",
+   "eyeShape": "round",
+   "iris": "blue",
+   "lashes": "none",
+   "brows": "thick",
+   "browColor": "hair",
+   "lips": "none",
+   "lipColor": "natural",
+   "mouthSize": "regular"
+  },
+  {
+   "id": "sample_female",
+   "eyeShape": "oval",
+   "iris": "green",
+   "lashes": "soft",
+   "brows": "arched",
+   "browColor": "hair",
+   "lips": "medium",
+   "lipColor": "rose",
+   "mouthSize": "regular"
+  }
+ ],
+ "lookTravel": 0.0055,
+ "lidRollFull": 20.0,
+ "stateEyeWidth": 0.064,
+ "femaleOnly": {
+  "brows": [
+   "thin",
+   "arched"
+  ],
+  "lips": [
+   "thin",
+   "medium",
+   "full"
+  ]
+ },
+ "materials": [
+  {
+   "name": "FK_Anger",
+   "color": "#F21F29"
+  },
+  {
+   "name": "FK_Blush",
+   "color": "#FF7385"
+  },
+  {
+   "name": "FK_BlushLine",
+   "color": "#EB4761"
+  },
+  {
+   "name": "FK_Brow",
+   "color": "#29170F"
+  },
+  {
+   "name": "FK_EyeWhite",
+   "color": "#F7FAFF"
+  },
+  {
+   "name": "FK_Glint",
+   "color": "#FFFFFF"
+  },
+  {
+   "name": "FK_Gloom",
+   "color": "#5C3894"
+  },
+  {
+   "name": "FK_Glow",
+   "color": "#FFB21F"
+  },
+  {
+   "name": "FK_Ink",
+   "color": "#0B0912"
+  },
+  {
+   "name": "FK_Iris",
+   "color": "#1A6BD9"
+  },
+  {
+   "name": "FK_Lips",
+   "color": "#DB5461"
+  },
+  {
+   "name": "FK_MouthInner",
+   "color": "#6B0F1F"
+  },
+  {
+   "name": "FK_Shade",
+   "color": "#3B1461"
+  },
+  {
+   "name": "FK_Shock",
+   "color": "#404D9E"
+  },
+  {
+   "name": "FK_Skin",
+   "color": "#FFC79E"
+  },
+  {
+   "name": "FK_Spark",
+   "color": "#FFDB40"
+  },
+  {
+   "name": "FK_Tear",
+   "color": "#6BC7FF"
+  },
+  {
+   "name": "FK_TearLight",
+   "color": "#DBF5FF"
+  },
+  {
+   "name": "FK_Teeth",
+   "color": "#FAF7F2"
+  },
+  {
+   "name": "FK_Tongue",
+   "color": "#FA7385"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Brow_arched_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "arched"
+  },
+  {
+   "name": "Brow_arched_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "arched"
+  },
+  {
+   "name": "Brow_bold_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "bold"
+  },
+  {
+   "name": "Brow_bold_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "bold"
+  },
+  {
+   "name": "Brow_fluffy_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "fluffy"
+  },
+  {
+   "name": "Brow_fluffy_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "fluffy"
+  },
+  {
+   "name": "Brow_quirky_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "quirky"
+  },
+  {
+   "name": "Brow_quirky_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "quirky"
+  },
+  {
+   "name": "Brow_short_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "short"
+  },
+  {
+   "name": "Brow_short_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "short"
+  },
+  {
+   "name": "Brow_straight_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "straight"
+  },
+  {
+   "name": "Brow_straight_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "straight"
+  },
+  {
+   "name": "Brow_thick_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "thick"
+  },
+  {
+   "name": "Brow_thick_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "thick"
+  },
+  {
+   "name": "Brow_thin_L",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "L",
+   "style": "thin"
+  },
+  {
+   "name": "Brow_thin_R",
+   "material": "FK_Brow",
+   "group": "Brows",
+   "side": "R",
+   "style": "thin"
+  },
+  {
+   "name": "EyeState_closed_happy_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "closed_happy"
+  },
+  {
+   "name": "EyeState_closed_happy_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "closed_happy"
+  },
+  {
+   "name": "EyeState_evil_Glint_L",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "L",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Glint_R",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "R",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Glow_L",
+   "material": "FK_Glow",
+   "group": "Eyes",
+   "side": "L",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Glow_R",
+   "material": "FK_Glow",
+   "group": "Eyes",
+   "side": "R",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Pupil_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Pupil_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Shape_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_evil_Shape_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "evil"
+  },
+  {
+   "name": "EyeState_shock_Outline_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_shock_Outline_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_shock_Pupil_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_shock_Pupil_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_shock_White_L",
+   "material": "FK_EyeWhite",
+   "group": "Eyes",
+   "side": "L",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_shock_White_R",
+   "material": "FK_EyeWhite",
+   "group": "Eyes",
+   "side": "R",
+   "state": "shock"
+  },
+  {
+   "name": "EyeState_squeeze_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "squeeze"
+  },
+  {
+   "name": "EyeState_squeeze_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "squeeze"
+  },
+  {
+   "name": "EyeState_wink_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "state": "wink"
+  },
+  {
+   "name": "EyeState_wink_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "state": "wink"
+  },
+  {
+   "name": "Eye_oval_Base_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Base_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Glint_L",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Glint_R",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Iris_L",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Iris_R",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Pupil_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Pupil_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Rim_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_oval_Rim_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Eye_round_Base_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Base_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Glint_L",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Glint_R",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Iris_L",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Iris_R",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Pupil_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Pupil_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Rim_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_round_Rim_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Eye_sleepy_Base_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Base_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Glint_L",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Glint_R",
+   "material": "FK_Glint",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Iris_L",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Iris_R",
+   "material": "FK_Iris",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Pupil_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Pupil_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Rim_L",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Eye_sleepy_Rim_R",
+   "material": "FK_Ink",
+   "group": "Eyes",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Fx_anger_mark_Mark",
+   "material": "FK_Anger",
+   "group": "Effects",
+   "effect": "anger_mark"
+  },
+  {
+   "name": "Fx_blush_Cheek_L",
+   "material": "FK_Blush",
+   "group": "Effects",
+   "effect": "blush"
+  },
+  {
+   "name": "Fx_blush_Cheek_R",
+   "material": "FK_Blush",
+   "group": "Effects",
+   "effect": "blush"
+  },
+  {
+   "name": "Fx_blush_Hatch_L",
+   "material": "FK_BlushLine",
+   "group": "Effects",
+   "effect": "blush"
+  },
+  {
+   "name": "Fx_blush_Hatch_R",
+   "material": "FK_BlushLine",
+   "group": "Effects",
+   "effect": "blush"
+  },
+  {
+   "name": "Fx_burst_Rays",
+   "material": "FK_Shock",
+   "group": "Effects",
+   "effect": "burst"
+  },
+  {
+   "name": "Fx_gloom_Waves",
+   "material": "FK_Gloom",
+   "group": "Effects",
+   "effect": "gloom"
+  },
+  {
+   "name": "Fx_shade_Shell",
+   "material": "FK_Shade",
+   "group": "Effects",
+   "effect": "shade"
+  },
+  {
+   "name": "Fx_shock_lines_Lines",
+   "material": "FK_Shock",
+   "group": "Effects",
+   "effect": "shock_lines"
+  },
+  {
+   "name": "Fx_sparkles_Stars",
+   "material": "FK_Spark",
+   "group": "Effects",
+   "effect": "sparkles"
+  },
+  {
+   "name": "Fx_sweat_Drop",
+   "material": "FK_Tear",
+   "group": "Effects",
+   "effect": "sweat"
+  },
+  {
+   "name": "Fx_sweat_Outline",
+   "material": "FK_Shock",
+   "group": "Effects",
+   "effect": "sweat"
+  },
+  {
+   "name": "Fx_sweat_Shine",
+   "material": "FK_TearLight",
+   "group": "Effects",
+   "effect": "sweat"
+  },
+  {
+   "name": "Fx_tears_Shine_L",
+   "material": "FK_TearLight",
+   "group": "Effects",
+   "effect": "tears"
+  },
+  {
+   "name": "Fx_tears_Shine_R",
+   "material": "FK_TearLight",
+   "group": "Effects",
+   "effect": "tears"
+  },
+  {
+   "name": "Fx_tears_Stream_L",
+   "material": "FK_Tear",
+   "group": "Effects",
+   "effect": "tears"
+  },
+  {
+   "name": "Fx_tears_Stream_R",
+   "material": "FK_Tear",
+   "group": "Effects",
+   "effect": "tears"
+  },
+  {
+   "name": "Fx_wink_star_Star",
+   "material": "FK_Spark",
+   "group": "Effects",
+   "effect": "wink_star"
+  },
+  {
+   "name": "Lash_bold_oval_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "oval",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_bold_oval_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "oval",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_bold_round_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "round",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_bold_round_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "round",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_bold_sleepy_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "sleepy",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_bold_sleepy_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "sleepy",
+   "lashes": "bold"
+  },
+  {
+   "name": "Lash_soft_oval_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "oval",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lash_soft_oval_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "oval",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lash_soft_round_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "round",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lash_soft_round_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "round",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lash_soft_sleepy_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "sleepy",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lash_soft_sleepy_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "sleepy",
+   "lashes": "soft"
+  },
+  {
+   "name": "Lid_oval_Line_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Lid_oval_Line_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Lid_oval_Skin_L",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "L",
+   "shape": "oval"
+  },
+  {
+   "name": "Lid_oval_Skin_R",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "R",
+   "shape": "oval"
+  },
+  {
+   "name": "Lid_round_Line_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Lid_round_Line_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Lid_round_Skin_L",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "L",
+   "shape": "round"
+  },
+  {
+   "name": "Lid_round_Skin_R",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "R",
+   "shape": "round"
+  },
+  {
+   "name": "Lid_sleepy_Line_L",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Lid_sleepy_Line_R",
+   "material": "FK_Ink",
+   "group": "Lids",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Lid_sleepy_Skin_L",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "L",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Lid_sleepy_Skin_R",
+   "material": "FK_Skin",
+   "group": "Lids",
+   "side": "R",
+   "shape": "sleepy"
+  },
+  {
+   "name": "Lips_cheeky_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "cheeky",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_cheeky_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "cheeky",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_cheeky_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "cheeky",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_flat_down_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "flat_down",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_flat_down_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "flat_down",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_flat_down_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "flat_down",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_frown_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "frown",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_frown_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "frown",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_frown_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "frown",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_grin_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "grin",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_grin_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "grin",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_grin_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "grin",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_laugh_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "laugh",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_laugh_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "laugh",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_laugh_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "laugh",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_line_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "line",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_line_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "line",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_line_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "line",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_o_big_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_big",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_o_big_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_big",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_o_big_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_big",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_o_small_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_small",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_o_small_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_small",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_o_small_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "o_small",
+   "lips": "thin"
+  },
+  {
+   "name": "Lips_smile_full",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "smile",
+   "lips": "full"
+  },
+  {
+   "name": "Lips_smile_medium",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "smile",
+   "lips": "medium"
+  },
+  {
+   "name": "Lips_smile_thin",
+   "material": "FK_Lips",
+   "group": "Lips",
+   "mouth": "smile",
+   "lips": "thin"
+  },
+  {
+   "name": "Mouth_cheeky_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "cheeky"
+  },
+  {
+   "name": "Mouth_cheeky_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "cheeky"
+  },
+  {
+   "name": "Mouth_cheeky_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "cheeky"
+  },
+  {
+   "name": "Mouth_dismay_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "dismay"
+  },
+  {
+   "name": "Mouth_dismay_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "dismay"
+  },
+  {
+   "name": "Mouth_dismay_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "dismay"
+  },
+  {
+   "name": "Mouth_evil_grin_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "evil_grin"
+  },
+  {
+   "name": "Mouth_evil_grin_Lines",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "evil_grin"
+  },
+  {
+   "name": "Mouth_evil_grin_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "evil_grin"
+  },
+  {
+   "name": "Mouth_flat_down_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "flat_down"
+  },
+  {
+   "name": "Mouth_frown_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "frown"
+  },
+  {
+   "name": "Mouth_grin_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "grin"
+  },
+  {
+   "name": "Mouth_grin_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "grin"
+  },
+  {
+   "name": "Mouth_grin_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "grin"
+  },
+  {
+   "name": "Mouth_grin_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "grin"
+  },
+  {
+   "name": "Mouth_grit_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "grit"
+  },
+  {
+   "name": "Mouth_grit_Lines",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "grit"
+  },
+  {
+   "name": "Mouth_grit_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "grit"
+  },
+  {
+   "name": "Mouth_laugh_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "laugh"
+  },
+  {
+   "name": "Mouth_laugh_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "laugh"
+  },
+  {
+   "name": "Mouth_laugh_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "laugh"
+  },
+  {
+   "name": "Mouth_laugh_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "laugh"
+  },
+  {
+   "name": "Mouth_line_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "line"
+  },
+  {
+   "name": "Mouth_o_big_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "o_big"
+  },
+  {
+   "name": "Mouth_o_big_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "o_big"
+  },
+  {
+   "name": "Mouth_o_big_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "o_big"
+  },
+  {
+   "name": "Mouth_o_small_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "o_small"
+  },
+  {
+   "name": "Mouth_o_small_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "o_small"
+  },
+  {
+   "name": "Mouth_panic_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "panic"
+  },
+  {
+   "name": "Mouth_panic_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "panic"
+  },
+  {
+   "name": "Mouth_panic_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "panic"
+  },
+  {
+   "name": "Mouth_panic_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "panic"
+  },
+  {
+   "name": "Mouth_pout_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "pout"
+  },
+  {
+   "name": "Mouth_shout_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "shout"
+  },
+  {
+   "name": "Mouth_shout_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "shout"
+  },
+  {
+   "name": "Mouth_shout_Teeth",
+   "material": "FK_Teeth",
+   "group": "Mouths",
+   "mouth": "shout"
+  },
+  {
+   "name": "Mouth_shout_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "shout"
+  },
+  {
+   "name": "Mouth_smile_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "smile"
+  },
+  {
+   "name": "Mouth_smirk_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "smirk"
+  },
+  {
+   "name": "Mouth_squiggle_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "squiggle"
+  },
+  {
+   "name": "Mouth_wail_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "wail"
+  },
+  {
+   "name": "Mouth_wail_Inner",
+   "material": "FK_MouthInner",
+   "group": "Mouths",
+   "mouth": "wail"
+  },
+  {
+   "name": "Mouth_wail_Tongue",
+   "material": "FK_Tongue",
+   "group": "Mouths",
+   "mouth": "wail"
+  },
+  {
+   "name": "Mouth_wavy_Ink",
+   "material": "FK_Ink",
+   "group": "Mouths",
+   "mouth": "wavy"
+  }
+ ]
+}

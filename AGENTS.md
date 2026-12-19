@@ -18,3 +18,11 @@ Proiect Unity 3D multiplayer de social deduction. Citește `Docs/GAME_DESIGN.md`
 
 ## Regula de documentare
 Când o decizie de design este confirmată, actualizează `Docs/GAME_DESIGN.md` și explică orice schimbare față de versiunea anterioară.
+
+## Jurnal de schimbări (Codex și Claude)
+Regulile din acest fișier sunt valabile pentru orice asistent AI care lucrează în proiect.
+
+- După **fiecare** schimbare, adaugă o intrare în `Docs/CHANGELOG.md`, cea mai nouă sus, după șablonul de acolo, cu autorul real (`Codex` / `Claude` / `Manual`).
+- Scrie la „Verificat” numai ce ai rulat efectiv; restul trece la „De verificat”.
+- Detaliile tehnice rămân în `Docs/DEVELOPMENT.md`, iar regulile de joc în `Docs/GAME_DESIGN.md`. Jurnalul rezumă și trimite la ele.
+- Înainte de lucru, citește ultimele intrări și verifică `git status`, ca să nu suprascrii munca celuilalt asistent.

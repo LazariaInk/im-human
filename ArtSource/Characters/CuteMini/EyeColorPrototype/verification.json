@@ -1,0 +1,18 @@
+{
+  "heads": [
+    {
+      "gender": "Male",
+      "eyes": 2,
+      "expression": "Usual_01",
+      "iris_material": "EDIT_EyeColor_Blue"
+    },
+    {
+      "gender": "Female",
+      "eyes": 2,
+      "expression": "Usual_01",
+      "iris_material": "EDIT_EyeColor_Green"
+    }
+  ],
+  "packed_texture": true,
+  "blender": "5.3.1"
+}

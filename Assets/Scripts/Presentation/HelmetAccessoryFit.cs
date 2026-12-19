@@ -51,11 +51,16 @@ namespace ImHuman.Presentation
             }
         }
 
+        // The visor glass is wider than the hole in the helmet shell: its bounds reach over the red rim.
+        // Cutting at the glass size let hair tufts cover the rim, so the cut sits on the rim's inner edge,
+        // and the helmet always appears in front of the hair (like a higher z-index).
+        internal const float OpeningInsetX = .90f, OpeningInsetY = .86f;
+
         private static Mesh Clip(Mesh source, Matrix4x4 toHelmet, Bounds visor)
         {
-            const int sides = 16;
-            float radiusX = Mathf.Max(.001f, visor.extents.x * .98f);
-            float radiusY = Mathf.Max(.001f, visor.extents.y * .98f);
+            const int sides = 32;
+            float radiusX = Mathf.Max(.001f, visor.extents.x * OpeningInsetX);
+            float radiusY = Mathf.Max(.001f, visor.extents.y * OpeningInsetY);
             var planes = new List<Plane>(sides + 2);
             for (int i = 0; i < sides; i++)
             {

@@ -40,7 +40,7 @@ namespace ImHuman.Online
 
     [Serializable] internal sealed class ShipMatch
     {
-        public string mode, turnId, askingTeam, questionerId, question, selfId, aiStatus;
+        public string mode, turnId, askingTeam, questionerId, question, selfId, aiStatus, sceneId;
         public string phaseDeadline;
         public int round, half;
         public bool ownAnswerSubmitted;
@@ -51,6 +51,14 @@ namespace ImHuman.Online
         public LastHalf lastHalf;
         public RespondentResult[] earlyReveals;
         public Scoreboard scoreboard;
+        public SceneLoading loading;
+    }
+
+    // Aggregate progress only; the server never says which player is still loading.
+    [Serializable] internal sealed class SceneLoading
+    {
+        public bool required, ownReady;
+        public int readyPlayers, totalPlayers;
     }
 
     [Serializable] internal sealed class RespondentAnswer
@@ -93,25 +101,32 @@ namespace ImHuman.Online
     [Serializable] internal sealed class WireAppearance
     {
         public int version, head, miniSkin, miniHair, miniFace, miniGlasses, miniHat, miniMask, miniHairColor;
+        // Version 2: face kit choices (0 = automatic). Version 1 payloads leave them at 0.
+        public int miniEyes, miniIris, miniBrows, miniLips;
+        internal const int FaceChoiceMax = 16;
 
         internal static WireAppearance FromLocal(AvatarAppearance appearance)
         {
             int head = Mathf.Clamp(appearance.head, 0, 1);
             return new WireAppearance
             {
-                version = 1, head = head, miniSkin = Mathf.Clamp(appearance.miniSkin, 0, 4),
+                version = 2, head = head, miniSkin = Mathf.Clamp(appearance.miniSkin, 0, 4),
                 miniHair = AvatarAppearance.NormalizeMiniHair(head, appearance.miniHair),
                 miniFace = Mathf.Clamp(appearance.miniFace, 0, 19),
                 miniGlasses = Mathf.Clamp(appearance.miniGlasses, 0, 3),
                 miniHat = AvatarAppearance.NormalizeMiniHat(appearance.miniHat), miniMask = Mathf.Clamp(appearance.miniMask, 0, 1),
-                miniHairColor = Mathf.Clamp(appearance.miniHairColor, 0, 7)
+                miniHairColor = Mathf.Clamp(appearance.miniHairColor, 0, 7),
+                miniEyes = Mathf.Clamp(appearance.miniEyes, 0, FaceChoiceMax), miniIris = Mathf.Clamp(appearance.miniIris, 0, FaceChoiceMax),
+                miniBrows = Mathf.Clamp(appearance.miniBrows, 0, FaceChoiceMax),
+                miniLips = head == 1 ? Mathf.Clamp(appearance.miniLips, 0, FaceChoiceMax) : 0
             };
         }
 
-        internal AvatarAppearance ForReveal() => version != 1 ? AvatarAppearance.DefaultMini : new AvatarAppearance
+        internal AvatarAppearance ForReveal() => version is not (1 or 2) ? AvatarAppearance.DefaultMini : new AvatarAppearance
         {
             head = head, miniSkin = miniSkin, miniHair = miniHair, miniFace = miniFace, miniGlasses = miniGlasses,
-            miniHat = miniHat, miniMask = miniMask, miniHairColor = miniHairColor
+            miniHat = miniHat, miniMask = miniMask, miniHairColor = miniHairColor,
+            miniEyes = miniEyes, miniIris = miniIris, miniBrows = miniBrows, miniLips = miniLips
         };
     }
 

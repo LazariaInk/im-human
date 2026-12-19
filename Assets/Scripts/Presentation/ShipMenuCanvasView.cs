@@ -13,6 +13,7 @@ namespace ImHuman.Presentation
         public enum Command { Play, Cancel, Settings, Character, Offline, Exit, Accept, Decline, SaveSettings }
         public event Action<Command> Requested;
         public event Action<float, float, float> VolumesChanged;
+        public event Action<int> RoomSelected;
         public Canvas canvas;
         public RawImage background;
         public CanvasGroup home;
@@ -44,6 +45,8 @@ namespace ImHuman.Presentation
         private int currentTip;
         private double searchStarted;
         private bool typographyReady;
+        private RectTransform roomList;
+        private readonly List<Button> roomRows = new();
         private Vector2Int typographySize;
         private static readonly (string title, string text)[] Tips =
         {
@@ -174,6 +177,59 @@ namespace ImHuman.Presentation
                 VolumeLabels(); Page(0);
             }
             settingsWereOpen = showSettings;
+        }
+
+        // Rooms come from the server, so their rows are runtime copies of the authored Decline button.
+        // Everything else in the panel keeps the author's layout; the panel only grows to fit them.
+        public void PresentRooms(string[] labels, int selected, Func<int, bool> available)
+        {
+            if (roomList == null) BuildRoomList();
+            while (roomRows.Count < labels.Length)
+            {
+                int index = roomRows.Count;
+                var row = Instantiate(decline, roomList);
+                row.name = "Room " + (index + 1);
+                row.onClick = new Button.ButtonClickedEvent();
+                row.onClick.AddListener(() => RoomSelected?.Invoke(index));
+                row.gameObject.AddComponent<LayoutElement>().preferredHeight = RoomRowHeight;
+                roomRows.Add(row);
+            }
+            for (int i = 0; i < roomRows.Count; i++)
+            {
+                roomRows[i].gameObject.SetActive(i < labels.Length);
+                if (i >= labels.Length) continue;
+                roomRows[i].interactable = available(i);
+                SetText(roomRows[i].GetComponentInChildren<Text>(), (i == selected ? "●  " : "") + labels[i]);
+            }
+        }
+
+        private const float RoomRowHeight = 46;
+        private void BuildRoomList()
+        {
+            const float extra = 100;
+            var panel = (RectTransform)matchFound.transform;
+            panel.sizeDelta += Vector2.up * extra;
+            foreach (var button in new[] { accept, decline })
+            {
+                var rect = (RectTransform)button.transform;
+                rect.anchoredPosition += Vector2.down * extra * rect.anchorMin.y;
+            }
+            var caption = roomCaption.rectTransform;
+            var view = new GameObject("Room list", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect)).GetComponent<RectTransform>();
+            view.SetParent(caption.parent, false);
+            view.anchorMin = caption.anchorMin; view.anchorMax = caption.anchorMax; view.pivot = caption.pivot;
+            view.sizeDelta = caption.sizeDelta + Vector2.up * extra; view.anchoredPosition = caption.anchoredPosition;
+            view.GetComponent<Image>().color = Color.clear; // Receives the scroll wheel between rows.
+            roomList = new GameObject("Rows", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter)).GetComponent<RectTransform>();
+            roomList.SetParent(view, false);
+            roomList.anchorMin = new Vector2(0, 1); roomList.anchorMax = roomList.pivot = Vector2.one;
+            roomList.sizeDelta = Vector2.zero;
+            var layout = roomList.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 6; layout.childControlHeight = layout.childControlWidth = true; layout.childForceExpandHeight = false;
+            roomList.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var scroll = view.GetComponent<ScrollRect>();
+            scroll.content = roomList; scroll.viewport = view; scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 25;
         }
 
         private void Invite()

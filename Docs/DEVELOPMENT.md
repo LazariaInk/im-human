@@ -1124,3 +1124,89 @@ CrewGroupReveal.cs setează miniFace 13 pentru early reveal și pornește Angry 
 ## Localizare UI completă RO/EN/RU — 1 decembrie 2026
 Catalog local de 408 intrări și selector separat în Setări/Joc. Schimbare imediată, persistență locală, parametri dinamici și chirilică verificate. Lista fișierelor, arhitectura și probele sunt în LOCALIZATION.md. Rapoartele de localizare și ballot JSON au trecut. Fără modificări de backend sau build nou în această etapă.
 
+
+
+## Scene sincronizate — 15 decembrie 2026
+Contract: `im-human-server/Docs/SCENES.md`. Backendul nu a fost modificat.
+
+- `ShipSceneCatalog.cs`: singurul loc cu maparea sceneId → scenă Unity; furnizează și lista de scene pentru build.
+- `ShipSceneSync.cs`: aduce clientul în scena cerută de ultimul snapshot. Decizia se reia în fiecare cadru, deci o încărcare terminată după reset sau ieșire nu confirmă nimic. Sesiunea WebSocket și codul de playtest sunt statice și sunt preluate de controllerul scenei noi. Domain reload este dezactivat în proiect, de aceea starea se resetează la SubsystemRegistration.
+- `ShipSession.ConfirmScene()`: trimite SCENE_LOADED o singură dată per meci și conexiune. O reconectare permite o nouă confirmare. O eroare produce SYNC și buton de reîncercare, fără retry automat.
+- `ShipOnlineController.cs`: confirmă numai după maparea locurilor, terminale și cele șase personaje active (limită locală 15 secunde, apoi eroare). Desenează ecranul de încărcare și erorile.
+- `ShipMenuCanvasView.PresentRooms`: listă de camere creată la rulare în panoul existent; prefabul nu este modificat.
+
+Locație nouă: scena are nevoie de un `ShipPreviewController` cu șase locuri; adaug-o în `ShipSceneCatalog` și în Build Settings, distribuie buildul, apoi activează ID-ul în `game.scene-ids` pe server. Ordinea contează: un client fără acea scenă afișează eroare și blochează startul.
+
+Test: `I'm Human > Tests > Scene sync network (environment)` sau batch cu `-executeMethod ImHuman.Online.SceneSyncVerification.Run`, fără `-quit`. Variabilele de mediu sunt descrise în antetul fișierului. `ThreeRespondentsVerification` confirmă acum LOADING.
+
+
+## Scena Laboratory — 15 decembrie 2026
+Sursa este `IH_Laboratory_3v3.unitypackage`. Asseturile proprii sunt în `Assets/Art/Laboratory`, scena în `Assets/Scenes/Laboratory.unity`, cu GUID nou. Au fost adăugate șase locuri `SpaceBuddySeatPreview`, `ShipPreviewController`, un AudioListener și eticheta MainCamera.
+
+Nu importa pachetul cu Import Package peste proiect: ar suprascrie `Cosmic_Retro_Mesa_Props.mat` și `Cosmic_Retro_Laboratory_Props_Opacity.mat`, folosite și de alte scene. Varianta mesei fără emisie este copiată separat în `IH_Lab_Table.mat`.
+
+`ShipPreviewController.maxRowDistance` limitează distanța camerei de vot și reveal. Este 2.05 în Laboratory și 0 (fără limită) în rest.
+
+## Explorator de scene — 15 decembrie 2026
+`I'm Human > Explorează scenele` (Ctrl+Shift+E) pornește Play Mode cu o cameră liberă. `SceneExplorer.cs` există numai în Editor și oprește meniul, camera jocului și partea online; nu salvează nimic și nu necesită server. Lista vine din `ShipSceneCatalog`, deci o scenă adăugată acolo și în Build Settings apare automat. Comenzile sunt afișate în panou.
+
+
+## Atelier Blender Cute Mini — 15 decembrie 2026 (Codex)
+`ArtSource/Characters/CuteMini/EyeColorPrototype/CuteMini_EyeColor_Workshop.blend` este un prototip separat, nu un asset runtime. Folosește Head.fbx și Male/Female_Emotion_Usual_01.fbx din Resources/CuteMini, cu textura palette împachetată. Ochii originali nu au iris separat: scriptul adaugă discuri pentru iris, pupilă și reflex, fără să modifice geometria originală. Materialele EDIT_EyeColor_Blue/Green sunt independente de sprâncene și gură.
+
+Regenerare: rulează Blender în background cu `--python Tools/prepare-cute-mini-eyes.py` din rădăcina proiectului. Suprascrie copia de atelier și randarea; salvează manual variantele sub alt nume înainte de regenerare. Instrucțiunile utilizatorului sunt în README-ul alăturat.
+
+Verificat: Blender 5.3.1 a generat, randat și redeschis fișierul; patru obiecte IRIS, o textură împachetată. PNG inspectat vizual. Nu s-au modificat scene, materiale Unity, profile sau protocol. Urmează export de probă în Unity și suport pentru expresiile diferite, inclusiv ochii închiși; nu aplica aceiași iriși automat tuturor celor 40 de expresii. Culoarea nu este încă salvată în profil sau sincronizată online.
+
+## Kit facial Cute Mini original — 15 decembrie 2026 (Claude)
+Kit modular generat în Blender de `Tools/build-cute-face-kit.py`; README în `ArtSource/Characters/CuteMini/FaceKit/README.md`. Toate piesele stau pe sfera frontală a capului și au pivot comun, deci aspectul permanent (ochi, gene, sprâncene, buze, mărime gură) se combină cu oricare din cele 14 emoții. Emoțiile rotesc piesele în jurul pivotului; pleoapele se închid prin blend shapes și sunt convertite la runtime în `SkinnedMeshRenderer`. Efectele (`sweat`, `anger_mark`, `shock_lines`, `tears`, `blush`, `sparkles`) sunt piese separate, animate de `CuteFaceEmotePlayer`: atac 0,14 s, menținere implicită 1,4 s, revenire 0,38 s.
+
+Nu este integrat în joc: `CuteMiniPortrait`, profilul și protocolul sunt neschimbate. Fețele originale au topologii diferite pe expresie, deci nu s-au generat blend shapes între ele.
+
+Problemă găsită: la camera de reveal, gulerul căștii acoperă gura, atât la kit cât și la fețele originale. Remedierea ar fi ridicarea portretului în cască (`CuteMiniPortrait`), care mută și accesoriile. Necesită decizie.
+
+### Propunere de câmpuri de profil (neimplementată)
+Ar intra în `AvatarAppearance` versiunea 2 și ar fi validate de server ca liste închise. Emoțiile nu se salvează: sunt trimise ca evenimente de joc, dacă vor fi sincronizate.
+
+| Câmp | Valori permise | Implicit |
+|---|---|---|
+| `faceEyeShape` | `round`, `oval`, `sleepy` | `round` |
+| `faceIris` | `blue`, `green`, `brown`, `amber`, `gray`, `violet` | `brown` |
+| `faceLashes` | `none`, `soft`, `bold` | `none` |
+| `faceBrows` | `thin`, `thick`, `arched`, `straight`, `short`, `fluffy`, `quirky`, `bold` | `thick` |
+| `faceBrowColor` | `hair`, `black`, `dark_brown`, `brown`, `blond`, `ginger`, `gray` | `hair` |
+| `faceLips` | `none`, `thin`, `medium`, `full` | `none` |
+| `faceLipColor` | `natural`, `rose`, `red`, `berry`, `coral` | `natural` |
+| `faceMouthSize` | `small`, `regular`, `comic` | `regular` |
+
+Pe fir pot fi trimise ca indici în ordinea de mai sus, ca `miniFace`. Profilurile versiunii 1 primesc valorile implicite; `miniFace` rămâne pentru fețele originale până la decizia de înlocuire. Fața rămâne ascunsă de cască până la reveal, ca acum.
+
+### Emoții de reveal în demo — 15 decembrie 2026 (Claude)
+`CrewGroupReveal.useFaceKit` este activ doar în `LocalTurnDemo`. După `SetPortrait`, `HelmetRevealView.UseFaceKit` înlocuiește fața stoc din portretul Cute Mini (`SpaceBuddyHelmet.CustomPortrait`). La reacții, `CuteFaceRevealReactions` alege o emoție stabilă după jucător și rundă:
+- respondent nedepistat: `relieved`, `evil_happy` sau `wink`;
+- depistat: `busted_angry` sau `busted_gloom`;
+- timp expirat: `busted_gloom`.
+
+Emoția este redată cu menținere nelimitată până se închide casca. Aspectul feței este derivat din `head` și id-ul jucătorului, nu salvat. Câmpul `motion` din catalog dă mișcarea din timpul menținerii, limitată la primele 1,6 s. `FK_Shade` este URP Unlit transparent; efectul `shade` se estompează, nu se scalează.
+
+### Portret ridicat în cască — 15 decembrie 2026 (Claude)
+`CuteMiniPortrait.HelmetOffset` = (−0,2; −14,95; −2,9), cu 2,25 unități mai sus decât calibrarea inițială, ca gura să nu fie ascunsă de guler la `FrameCrewRow`. Accesoriile sunt tăiate de `HelmetAccessoryFit` după mutare, deci rămân în deschiderea vizierei.
+
+### Sursa kitului este `.blend`-ul — 15 decembrie 2026 (Claude)
+`Tools/cute-face-kit-export.py` este inclus în `CuteMini_FaceKit.blend` ca textul `export_to_unity.py` (`use_module`) și adaugă butonul **Cute Face Kit > Export to Unity**.
+
+Exportul:
+- coace `matrix_basis` al fiecărei piese în mesh, cu tot cu shape keys, și readuce originea pe pivot;
+- citește metadatele din Custom Properties, grupul din colecție, culorile din `FK_*` (fără copiile `.001`) și restul catalogului din textul `catalog_settings.json`;
+- scrie FBX-ul cu aceleași setări ca generatorul și salvează fișierul.
+
+Generatorul cere acum `--force` și folosește același export.
+
+### Kitul facial în tot jocul — 15 decembrie 2026 (Claude)
+`CuteMiniPortrait.Create(..., faceKit: true)` (implicit) apelează `CuteFaceKit.ReplaceMiniFace` cu `CuteFaceRevealReactions.LookFor(appearance)`.
+- Aspectul este derivat determinist din câmpurile existente ale `AvatarAppearance`: gen, piele, păr, culoarea părului, ochelari, pălărie și mască.
+- Expresia pornește din `EmotionForMiniFace(appearance.miniFace)`.
+- Reveal-ul (`CrewGroupReveal`, `useFaceKit` implicit `true`) redă reacțiile animate.
+- Pentru fața veche din pachet se trimite `faceKit: false`.
+
+Alegerea liberă a ochilor, irisului și sprâncenelor rămâne pentru câmpurile de profil propuse mai sus.

@@ -37,7 +37,7 @@ namespace ImHuman.EditorTools
             {
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
-                    scenes = new[] { "Assets/Scenes/ShipPreview.unity" },
+                    scenes = ImHuman.Online.ShipSceneCatalog.BuildPaths(),
                     locationPathName = Path.Combine(directory, "I'm Human.exe"),
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.StrictMode

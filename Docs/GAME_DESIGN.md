@@ -52,6 +52,7 @@ Vertical slice-ul curent are șase personaje, câte trei în fiecare echipă. Lo
 ## 4. Bucla principală a meciului
 
 1. Intrare în lobby / conectare în meci; serverul atribuie echipe, locuri și personaje anonime.
+1. Serverul alege aleatoriu locația meciului, aceeași pentru toți jucătorii. Întrebarea începe numai după ce fiecare om a încărcat-o.
 1. Un om desemnat din echipa activă trimite întrebarea până la termenul serverului. Durata curentă este 30 secunde; clientul citește termenul primit.
 1. Toți cei trei adversari primesc aceeași întrebare. Fiecare om răspunde la terminalul propriei echipe; serverul completează răspunsurile NPC-urilor.
 1. După trimitere, editorul propriu este blocat inclusiv după reconectare. Răspunsurile rămân ascunse până la expirarea termenului de răspuns (curent 30 secunde), chiar dacă toate sunt gata devreme. Mesajul de așteptare este neutru.
@@ -114,6 +115,14 @@ Arhitectură sugerată: Unity comunică cu un game server autoritativ, iar serve
 
 ## 10. Direcție artistică, cameră și sunet
 
+- Scena principală `ShipPreview` folosește decorul cumpărat Expanded Colony pentru podea, pereți, masa de briefing, cele șase scaune, zona de pauză și bancul de diagnostic. Sala păstrează fereastra spre spațiu și iluminarea caldă. Cele două terminale de echipă folosesc monitoarele din același pachet și afișează interfața de întrebări și răspunsuri direct în rama fizică a ecranului.
+- Scena alternativă `CabinWard` pune doi pereți cu câte trei cabine de WC față în față, cu un pat de operații în culoarul central. În această scenă, interfața de întrebare și răspuns se proiectează în fața locului jucătorului. Proiecțiile de scriere se sting la vot, iar răspunsurile și butoanele de vot apar deasupra celor trei respondenți.
+- Pe patul din `CabinWard` stă o mumie stilizată, culcată pe burtă, cu membre scurte și înfășurate. Plăcuța „use this papper” și rola de bandaj fac gluma vizuală din încăpere.
+- Scena alternativă `CrewQuarters` este un dormitor compact de navă, cu câte trei paturi de-a lungul celor doi pereți. Astronauții stau culcați pe o parte, cu capul sprijinit într-o mână, și respiră discret. Interfața de întrebare și răspuns se proiectează în fața patului.
+- Scena alternativă `NightArcade` este sala de recreere a navei, cu automate de joc și snackuri. Astronauții stau în două rânduri de câte trei și se apleacă peste consolele portabile. Proiecțiile de scriere se sting la vot și lasă vizibile hologramele răspunsurilor.
+
+- Scena alternativă `Laboratory` este un laborator de specimene. Echipele stau pe taburete, față în față, la o masă cu monitoare, sub lumini cyan și portocalii. Un specimen se zbate într-un tub lângă perete. Camera de vot stă mai aproape decât în celelalte scene, deoarece încăperea este îngustă.
+
 - Decor: navă cosmică cu o masă comună; stil 3D stylized, friendly, recognoscibil.
 - Lumini: calde și colorate, accente SF; blackout scurt cu eventuale lumini de urgență.
 - Camere: cadru general al mesei, close-up pe cel care răspunde, close-up de reveal, revenire fluidă la cadru general.
@@ -135,6 +144,7 @@ Meniul principal va fi tot într-o scenă 3D cinematică, cu o cameră în mișc
 - Acțiuni principale: Play / Find Match; Create Lobby / Invite Friends (forma exactă de matchmaking și server: TBD).
 - Setări de bază: sunet, muzică, grafică, limbă, controale, accesibilitate.
 - Profil și personalizare: avatar, față/skin de sub scafandru, emote-uri, eventual accesorii non-competitive.
+  - Confirmat (15 decembrie 2026): buzele și sprâncenele feminine (`thin`, `arched`) se pot alege numai la personajele feminine. Băieții au gura fără buze și doar stiluri de sprâncene masculine.
 - Recompense: XP, rating competitiv și monedă pentru cosmetice — mecanismul economic TBD.
 - Skinurile trebuie să fie vizibile în lobby, meniu, reveal și victorie, fără să ofere indicii despre HUMAN / AI înainte de reveal.
 ## 12. Multiplayer și sisteme tehnice
@@ -387,6 +397,14 @@ La reveal, sticla ridicată devine transparentă cu tentă albastră, înlocuind
 
 ### Reacție la răspuns expirat
 Omul penalizat pentru răspuns lipsă afișează expresie supărată și animație Angry, cu sunetul de reacție la pierdere, după deschiderea vizierelor. Penalizarea rămâne exclusiv calculată de server.
+
+
+### Locație comună, aleasă aleatoriu — 15 decembrie 2026
+Înlocuiește scena fixă a meciului. Serverul alege o locație din catalogul său la crearea fiecărui meci; toți jucătorii din aceeași cameră primesc aceeași locație, care rămâne neschimbată toate cele șase jumătăți. La meciul următor se alege din nou și se poate repeta. Clientul nu alege și nu înlocuiește locația.
+
+Între countdown și prima întrebare există faza de încărcare. Ecranul arată câți jucători sunt gata, fără nume. Timerul întrebării pornește întreg după ultima confirmare. Locațiile pregătite în client sunt `ship_main`, `cabin_ward`, `crew_quarters`, `night_arcade` și `laboratory`; serverul decide care sunt active. După ieșirea din meci se revine în scena meniului. Meniul afișează toate camerele; prietenii aleg aceeași cameră ca să joace împreună.
+
+TBD: ce se întâmplă dacă un jucător nu termină încărcarea. Momentan ceilalți așteaptă sau pot părăsi meciul.
 
 
 ### Interfață în română, engleză și rusă — 1 decembrie 2026

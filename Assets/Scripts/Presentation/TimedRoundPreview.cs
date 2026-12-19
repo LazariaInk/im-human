@@ -44,7 +44,7 @@ namespace ImHuman.Presentation
             ship.IsTurnDemoActive = true;
             ship.GetComponent<ShipAudioDirector>().ShowQuickControls = false;
             terminal = gameObject.AddComponent<CrewTerminalView>();
-            terminal.Build(ship.previewCamera, 0, true, ship.GetComponent<ShipAudioDirector>());
+            terminal.Build(ship, 0, true, ship.GetComponent<ShipAudioDirector>());
             terminal.SubmitRequested += Submit;
             holograms = gameObject.AddComponent<CrewResponseHolograms>();
             holograms.Confirmed += Vote;
